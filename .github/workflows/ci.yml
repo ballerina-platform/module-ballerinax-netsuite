@@ -1,65 +1,20 @@
-name: CI
+name: Build
 
 on:
   push:
     branches:
+      - main
       - master
       - 2201.[0-9]+.x
   repository_dispatch:
-    types:
-      check_connector_for_breaking_changes
+    types: check_connector_for_breaking_changes
+  workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-
-      # Setup Ballerina Environment
-      - name: Set Up Ballerina
-        uses: ballerina-platform/setup-ballerina@v1.1.0
-        with:
-          version: latest
-
-      # Build Ballerina Project
-      - name: Ballerina Build
-        run: bal pack ./ballerina
-        env:
-          JAVA_HOME: /usr/lib/jvm/default-jvm
-
-      # Build Module Examples
-      - name: Ballerina Examples Build
-        run: chmod +x ./examples/build.sh && ./examples/build.sh build
-        env:
-          JAVA_HOME: /usr/lib/jvm/default-jvm
-
-      # Test Ballerina Project
-      - name: Ballerina Test
-        run: bal test ./ballerina --test-report --code-coverage --coverage-format=xml
-        env:
-          JAVA_HOME: /usr/lib/jvm/default-jvm
-          NS_BASE_URL: ${{ secrets.BASEURL }}
-          NS_TOKEN_SECRET: ${{ secrets.TOKENSECRET }}
-          NS_TOKEN: ${{ secrets.TOKEN }}
-          NS_CLIENT_ID: ${{ secrets.CONSUMERID }}
-          NS_CLIENT_SECRET: ${{ secrets.CONSUMERSECRET }}
-          NS_ACCOUNTID: ${{secrets.ACCOUNTID}}
-
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v3
-
-      # Send notification when build fails
-      - name: Alert notifier on failure
-        if: failure() && (github.event.action == 'check_connector_for_breaking_changes')
-        run: |
-          curl -X POST \
-          'https://api.github.com/repos/ballerina-platform/ballerina-release/dispatches' \
-          --header 'Accept: application/vnd.github.v3+json' \
-          --header 'Authorization: Bearer ${{ secrets.BALLERINA_BOT_TOKEN }}' \
-          --data-raw '{
-            "event_type": "notify-ballerinax-connector-build-failure",
-            "client_payload": {
-              "repoName": "module-ballerinax-netsuite",
-              "workflow": "CI"
-            }
-          }'
+  call_workflow:
+    name: Run Connector Build Workflow
+    if: ${{ github.repository_owner == 'ballerina-platform' }}
+    uses: ballerina-platform/ballerina-library/.github/workflows/build-connector-template.yml@main
+    secrets: inherit
+    with:
+      repo-name: module-ballerinax-netsuite
