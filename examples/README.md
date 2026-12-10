@@ -1,34 +1,58 @@
 # Examples
 
-This directory contains a collection of sample code examples written in Ballerina. These examples demonstrate various
-use cases of the module. You can follow the instructions below to build and run these examples.
+The `ballerinax/netsuite` connector provides practical examples that illustrate its usage in various scenarios.
 
-## Running an Example
+1. [Customer management](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/customer-management): upsert a customer by external ID, read it back as a typed record and query customers with SuiteQL.
+2. [Order to invoice](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/order-to-invoice): create a sales order, transform it into an invoice and update customers in a batch job.
+3. [Sales order processing](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/sales-order-processing): use the typed operations of the `netsuite.sales` module to create, fulfill and bill a sales order.
+4. [Custom record operations](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/custom-record-operations): create, update, upsert, batch create and delete records of a custom record type, without touching standard records.
 
-Execute the following commands to build an example from the source.
+## Prerequisites
 
-* To build an example
+1. Set up NetSuite for OAuth 2.0 client credentials as the [setup guide](https://github.com/ballerina-platform/module-ballerinax-netsuite#setup-guide) describes.
+2. For each example, create a `Config.toml` file in the example directory with your values:
 
-  `bal build <example-name>`
+    ```toml
+    accountId = "<Account ID>"
+    clientId = "<Client ID of the integration record>"
+    certificateId = "<Certificate ID>"
+    privateKeyPath = "<Path of the private key PEM file>"
+    ```
 
+    The order to invoice and sales order processing examples also need `customerId` and `itemId`: the internal IDs of a customer and of an item in your account.
 
-* To run an example
+The examples create and change records, so run them against a sandbox account.
 
-  `bal run <example-name>`
+## Run an example
 
-## Building the Examples with the Local Module
+Execute the following commands to build an example from the source:
 
-**Warning**: Because of the absence of support for reading local repositories for single Ballerina files, the bala of
-the module is manually written to the central repository as a workaround. Consequently, the bash script may modify your
-local Ballerina repositories.
+* To build an example:
 
-Execute the following commands to build all the examples against the changes you have made to the module locally.
+    ```bash
+    bal build
+    ```
 
-* To build all the examples
+* To run an example:
 
-  `./build.sh build`
+    ```bash
+    bal run
+    ```
 
+## Build the examples with the local module
 
-* To run all the examples
+**Warning**: Due to the absence of support for reading local repositories for single Ballerina files, the bala of the module is manually written to the central repository as a workaround. Consequently, the bash script may modify your local Ballerina repositories.
 
-  `./build.sh run`
+Execute the following commands to build all the examples against the changes you have made to the module locally:
+
+* To build all the examples:
+
+    ```bash
+    ./build.sh build
+    ```
+
+* To run all the examples:
+
+    ```bash
+    ./build.sh run
+    ```
