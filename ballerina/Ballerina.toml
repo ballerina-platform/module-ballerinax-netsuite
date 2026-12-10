@@ -1,0 +1,14 @@
+[package]
+distribution = "2201.12.0"
+org = "ballerinax"
+name = "netsuite"
+version = "4.0.0"
+license = ["Apache-2.0"]
+authors = ["Ballerina"]
+keywords = ["Name/Oracle NetSuite", "Area/ERP", "Vendor/Oracle", "Cost/Paid", "Type/Connector", "NetSuite", "ERP", "SuiteTalk", "SuiteQL"]
+icon = "icon.png"
+export = ["netsuite", "netsuite.sales", "netsuite.crm", "netsuite.purchasing", "netsuite.inventory", "netsuite.manufacturing", "netsuite.finance", "netsuite.billing", "netsuite.hr", "netsuite.projects", "netsuite.company"]
+repository = "https://github.com/ballerina-platform/module-ballerinax-netsuite"
+
+[build-options]
+observabilityIncluded = true
