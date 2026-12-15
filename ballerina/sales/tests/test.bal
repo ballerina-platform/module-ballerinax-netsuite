@@ -494,16 +494,8 @@ function testDepositApplicationOperations() returns error? {
     test:assertEquals(page.items.length(), 1);
     assertRequest("GET", "/services/rest/record/v1/depositApplication?limit=5");
 
-    netsuite:RecordLocation created = check areaClient->createDepositApplication({externalId: "value"});
-    test:assertEquals(created.id, "900");
-    assertRequest("POST", "/services/rest/record/v1/depositApplication", {externalId: "value"});
-
     check areaClient->updateDepositApplication("42", {externalId: "value"});
     assertRequest("PATCH", "/services/rest/record/v1/depositApplication/42", {externalId: "value"});
-
-    netsuite:RecordLocation? upserted = check areaClient->upsertDepositApplication("EXT-42", {});
-    test:assertEquals(upserted?.id, "900");
-    assertRequest("PUT", "/services/rest/record/v1/depositApplication/eid:EXT-42", {});
 
     check areaClient->deleteDepositApplication("42");
     assertRequest("DELETE", "/services/rest/record/v1/depositApplication/42");

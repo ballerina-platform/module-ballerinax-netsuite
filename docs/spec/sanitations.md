@@ -30,7 +30,23 @@ These changes were made to the downloaded specification, in this order.
 10. **Sorted** the schemas and their properties by name.
 11. **Declared five date fields as strings.** Oracle's specification declares `tokenExpirationDate` of `GeneralToken`, `expirationDate` and `validFromDate` of `PaymentCard`, and `cardExpirationDate` and `tokenExpirationDate` of `PaymentCardToken` as objects, but NetSuite sends and accepts them as strings such as `"2029-12"`.
 
-`docs/spec/operations.json` lists the methods that NetSuite offers on each path of the record service: the collection path, the `/{id}` path and the `/{id}/!transform/{type}` paths of each record type. It was taken from the paths of the same sanitized specification, whose paths are not kept in `openapi.json`.
+## Operations
+
+`docs/spec/operations.json` lists the methods that NetSuite offers on each path of the record service: the collection path, the `/{id}` path and the `/{id}/!transform/{type}` paths of each record type. `docs/sanitation/extract_operations.py` writes it from the paths of the specification that the account serves, before the paths are removed from `openapi.json`:
+
+```bash
+python3 -I docs/sanitation/extract_operations.py <specification of the record service> docs/spec/operations.json
+```
+
+The script validates the paths and the methods, and the client generator validates the file again when it reads it. The script makes these changes:
+
+1. **Left out the attach and detach paths.** The `netsuite` package has these operations for every record type.
+2. **Kept only `GET` and `POST` on the collection paths.** The metadata catalog repeats the methods of the `/{id}` path there.
+3. **Removed the operations that the NetSuite help center says a record type does not support**, although the metadata catalog lists them:
+    - `subsidiary`: only reading is supported, so create, update, upsert and delete are removed.
+    - `webSite`: the record does not work with an external ID, so upsert is removed.
+    - `inventoryNumber`: NetSuite creates these records itself and they cannot be deleted, so create, upsert and delete are removed.
+    - `depositApplication`: it can be created only by transforming a customer deposit, so create and upsert are removed.
 
 ## Generating the packages
 

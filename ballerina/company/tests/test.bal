@@ -81,20 +81,6 @@ function testSubsidiaryOperations() returns error? {
     netsuite:RecordCollection page = check areaClient->listSubsidiaries('limit = 5);
     test:assertEquals(page.items.length(), 1);
     assertRequest("GET", "/services/rest/record/v1/subsidiary?limit=5");
-
-    netsuite:RecordLocation created = check areaClient->createSubsidiary({externalId: "value"});
-    test:assertEquals(created.id, "900");
-    assertRequest("POST", "/services/rest/record/v1/subsidiary", {externalId: "value"});
-
-    check areaClient->updateSubsidiary("42", {externalId: "value"});
-    assertRequest("PATCH", "/services/rest/record/v1/subsidiary/42", {externalId: "value"});
-
-    netsuite:RecordLocation? upserted = check areaClient->upsertSubsidiary("EXT-42", {});
-    test:assertEquals(upserted?.id, "900");
-    assertRequest("PUT", "/services/rest/record/v1/subsidiary/eid:EXT-42", {});
-
-    check areaClient->deleteSubsidiary("42");
-    assertRequest("DELETE", "/services/rest/record/v1/subsidiary/42");
 }
 
 @test:Config {}
@@ -189,16 +175,12 @@ function testWebSiteOperations() returns error? {
     check areaClient->updateWebSite("42", {externalId: "value"});
     assertRequest("PATCH", "/services/rest/record/v1/webSite/42", {externalId: "value"});
 
-    netsuite:RecordLocation? upserted = check areaClient->upsertWebSite("EXT-42", {});
-    test:assertEquals(upserted?.id, "900");
-    assertRequest("PUT", "/services/rest/record/v1/webSite/eid:EXT-42", {});
-
     check areaClient->deleteWebSite("42");
     assertRequest("DELETE", "/services/rest/record/v1/webSite/42");
 }
 
 @test:Config {}
 function testInvalidIdIsRejected() {
-    netsuite:Error? result = areaClient->deleteSubsidiary(" ");
+    netsuite:Error? result = areaClient->deleteDepartment(" ");
     test:assertTrue(result is netsuite:Error);
 }

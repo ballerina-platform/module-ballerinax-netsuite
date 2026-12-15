@@ -95132,7 +95132,7 @@
           "enddate": {
             "title": "End Date",
             "type": "string",
-            "description": "Enter or select the end date using the format dd.mm.yyyy.",
+            "description": "The end date, in the format yyyy-mm-dd, for example 2026-12-15.",
             "format": "date",
             "nullable": true
           },
@@ -95190,7 +95190,7 @@
           "startdate": {
             "title": "Start Date",
             "type": "string",
-            "description": "Enter or select the start date using the format dd.mm.yyyy.",
+            "description": "The start date, in the format yyyy-mm-dd, for example 2026-12-15.",
             "format": "date",
             "nullable": true
           }

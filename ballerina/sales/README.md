@@ -4,7 +4,7 @@ The `ballerinax/netsuite.sales` connector provides typed operations for the Sale
 
 ### Key features
 
-- 232 typed operations for 34 record types
+- 230 typed operations for 34 record types
 - Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type
 - Transform operations for the records that NetSuite can create from another record
 - OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector
@@ -18,6 +18,8 @@ Use the [`ballerinax/netsuite`](https://central.ballerina.io/ballerinax/netsuite
 ## Setup guide
 
 The connector uses the NetSuite account, role and integration record of the `ballerinax/netsuite` connector. Follow its [setup guide](https://github.com/ballerina-platform/module-ballerinax-netsuite#setup-guide) to enable REST web services, create a role with the permissions for the records you use, and get the credentials for OAuth 2.0 or token-based authentication.
+
+NetSuite offers a record type only when its feature is enabled in the account at **Setup** > **Company** > **Enable Features**, for example **Project Management** for projects and **Marketing Automation** for campaigns. It answers a request for a record type whose feature is off with an error.
 
 ## Quickstart
 

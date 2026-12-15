@@ -1158,19 +1158,8 @@ function testInventoryNumberOperations() returns error? {
     test:assertEquals(page.items.length(), 1);
     assertRequest("GET", "/services/rest/record/v1/inventoryNumber?limit=5");
 
-    netsuite:RecordLocation created = check areaClient->createInventoryNumber({externalId: "value"});
-    test:assertEquals(created.id, "900");
-    assertRequest("POST", "/services/rest/record/v1/inventoryNumber", {externalId: "value"});
-
     check areaClient->updateInventoryNumber("42", {externalId: "value"});
     assertRequest("PATCH", "/services/rest/record/v1/inventoryNumber/42", {externalId: "value"});
-
-    netsuite:RecordLocation? upserted = check areaClient->upsertInventoryNumber("EXT-42", {});
-    test:assertEquals(upserted?.id, "900");
-    assertRequest("PUT", "/services/rest/record/v1/inventoryNumber/eid:EXT-42", {});
-
-    check areaClient->deleteInventoryNumber("42");
-    assertRequest("DELETE", "/services/rest/record/v1/inventoryNumber/42");
 }
 
 @test:Config {}

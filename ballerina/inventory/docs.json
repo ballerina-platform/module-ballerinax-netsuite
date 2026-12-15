@@ -7,7 +7,7 @@
   ],
   "description": "The `ballerinax/netsuite.inventory` connector provides typed operations for the Inventory records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: items, bins, stock adjustments, counts and transfers.",
   "key-features": [
-    "292 typed operations for 48 record types",
+    "289 typed operations for 48 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
     "Transform operations for the records that NetSuite can create from another record",
     "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"

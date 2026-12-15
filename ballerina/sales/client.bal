@@ -1094,16 +1094,6 @@ public isolated client class Client {
         return self.genericClient->listRecords("depositApplication", queries);
     }
 
-    # Creates a deposit application.
-    #
-    # + payload - Fields of the deposit application
-    # + options - Options of the request
-    # + return - The ID and URL of the new deposit application, or a `netsuite:Error`
-    remote isolated function createDepositApplication(DepositApplication payload, *netsuite:CreateOptions options)
-            returns netsuite:RecordLocation|netsuite:Error {
-        return self.genericClient->createRecord("depositApplication", payload, options);
-    }
-
     # Updates the given fields of a deposit application.
     #
     # + id - Internal ID of the deposit application, or its external ID prefixed with `eid:`
@@ -1113,17 +1103,6 @@ public isolated client class Client {
     remote isolated function updateDepositApplication(string id, DepositApplication payload, *netsuite:UpdateOptions options)
             returns netsuite:Error? {
         return self.genericClient->updateRecord("depositApplication", id, payload, options);
-    }
-
-    # Creates the deposit application with the given external ID, or updates it if it exists.
-    #
-    # + externalId - External ID of the deposit application, with or without the `eid:` prefix
-    # + payload - Fields of the deposit application
-    # + options - Options of the request
-    # + return - The ID and URL of the deposit application if NetSuite returns them, or a `netsuite:Error`
-    remote isolated function upsertDepositApplication(string externalId, DepositApplication payload, *netsuite:UpdateOptions options)
-            returns netsuite:RecordLocation|netsuite:Error? {
-        return self.genericClient->upsertRecord("depositApplication", externalId, payload, options);
     }
 
     # Deletes a deposit application.

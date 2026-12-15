@@ -1740,7 +1740,7 @@ public type TimeOffRequest record {
     TimeOffRequestDetailCollection? detail?;
     # A reference to another record.
     RecordRef? employee?;
-    # Enter or select the end date using the format dd.mm.yyyy.
+    # The end date, in the format yyyy-mm-dd, for example 2026-12-15.
     string? enddate?;
     # External ID
     string? externalId?;
@@ -1758,7 +1758,7 @@ public type TimeOffRequest record {
     string? message?;
     # Reference Name
     string? refName?;
-    # Enter or select the start date using the format dd.mm.yyyy.
+    # The start date, in the format yyyy-mm-dd, for example 2026-12-15.
     string? startdate?;
 };
 

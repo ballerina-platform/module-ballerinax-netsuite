@@ -54,46 +54,6 @@ public isolated client class Client {
         return self.genericClient->listRecords("subsidiary", queries);
     }
 
-    # Creates a subsidiary.
-    #
-    # + payload - Fields of the subsidiary
-    # + options - Options of the request
-    # + return - The ID and URL of the new subsidiary, or a `netsuite:Error`
-    remote isolated function createSubsidiary(Subsidiary payload, *netsuite:CreateOptions options)
-            returns netsuite:RecordLocation|netsuite:Error {
-        return self.genericClient->createRecord("subsidiary", payload, options);
-    }
-
-    # Updates the given fields of a subsidiary.
-    #
-    # + id - Internal ID of the subsidiary, or its external ID prefixed with `eid:`
-    # + payload - Fields to change
-    # + options - Options of the request
-    # + return - A `netsuite:Error` if the update fails
-    remote isolated function updateSubsidiary(string id, Subsidiary payload, *netsuite:UpdateOptions options)
-            returns netsuite:Error? {
-        return self.genericClient->updateRecord("subsidiary", id, payload, options);
-    }
-
-    # Creates the subsidiary with the given external ID, or updates it if it exists.
-    #
-    # + externalId - External ID of the subsidiary, with or without the `eid:` prefix
-    # + payload - Fields of the subsidiary
-    # + options - Options of the request
-    # + return - The ID and URL of the subsidiary if NetSuite returns them, or a `netsuite:Error`
-    remote isolated function upsertSubsidiary(string externalId, Subsidiary payload, *netsuite:UpdateOptions options)
-            returns netsuite:RecordLocation|netsuite:Error? {
-        return self.genericClient->upsertRecord("subsidiary", externalId, payload, options);
-    }
-
-    # Deletes a subsidiary.
-    #
-    # + id - Internal ID of the subsidiary, or its external ID prefixed with `eid:`
-    # + return - A `netsuite:Error` if the deletion fails
-    remote isolated function deleteSubsidiary(string id) returns netsuite:Error? {
-        return self.genericClient->deleteRecord("subsidiary", id);
-    }
-
     # Gets a department.
     #
     # + id - Internal ID of the department, or its external ID prefixed with `eid:`
@@ -279,7 +239,7 @@ public isolated client class Client {
 
     # Gets a website.
     #
-    # + id - Internal ID of the website, or its external ID prefixed with `eid:`
+    # + id - Internal ID of the website
     # + queries - Query options
     # + return - The website, or a `netsuite:Error`
     remote isolated function getWebSite(string id, *GetQueries queries)
@@ -310,7 +270,7 @@ public isolated client class Client {
 
     # Updates the given fields of a website.
     #
-    # + id - Internal ID of the website, or its external ID prefixed with `eid:`
+    # + id - Internal ID of the website
     # + payload - Fields to change
     # + options - Options of the request
     # + return - A `netsuite:Error` if the update fails
@@ -319,20 +279,9 @@ public isolated client class Client {
         return self.genericClient->updateRecord("webSite", id, payload, options);
     }
 
-    # Creates the website with the given external ID, or updates it if it exists.
-    #
-    # + externalId - External ID of the website, with or without the `eid:` prefix
-    # + payload - Fields of the website
-    # + options - Options of the request
-    # + return - The ID and URL of the website if NetSuite returns them, or a `netsuite:Error`
-    remote isolated function upsertWebSite(string externalId, WebSite payload, *netsuite:UpdateOptions options)
-            returns netsuite:RecordLocation|netsuite:Error? {
-        return self.genericClient->upsertRecord("webSite", externalId, payload, options);
-    }
-
     # Deletes a website.
     #
-    # + id - Internal ID of the website, or its external ID prefixed with `eid:`
+    # + id - Internal ID of the website
     # + return - A `netsuite:Error` if the deletion fails
     remote isolated function deleteWebSite(string id) returns netsuite:Error? {
         return self.genericClient->deleteRecord("webSite", id);

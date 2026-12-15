@@ -218,16 +218,16 @@ The repository has one connector for the whole REST record service, and a connec
 | Package | Records | Record types | Operations |
 | --- | --- | --- | --- |
 | [`ballerinax/netsuite`](ballerina/netsuite) | Every standard and custom record type, with the record type as a parameter, plus batch operations, SuiteQL, metadata and RESTlets | All | 28 |
-| [`ballerinax/netsuite.sales`](ballerina/sales) | Customers, contacts, opportunities, estimates, sales orders, fulfillments, invoices, payments, refunds and returns | 34 | 232 |
+| [`ballerinax/netsuite.sales`](ballerina/sales) | Customers, contacts, opportunities, estimates, sales orders, fulfillments, invoices, payments, refunds and returns | 34 | 230 |
 | [`ballerinax/netsuite.crm`](ballerina/crm) | Campaigns, support cases, activities and messages | 28 | 167 |
 | [`ballerinax/netsuite.purchasing`](ballerina/purchasing) | Vendors, purchase orders, receipts, vendor bills, payments, credits and returns | 16 | 110 |
-| [`ballerinax/netsuite.inventory`](ballerina/inventory) | Items, bins, stock adjustments, counts and transfers | 48 | 292 |
+| [`ballerinax/netsuite.inventory`](ballerina/inventory) | Items, bins, stock adjustments, counts and transfers | 48 | 289 |
 | [`ballerinax/netsuite.manufacturing`](ballerina/manufacturing) | Bills of materials, routings, work orders and assembly builds | 12 | 77 |
 | [`ballerinax/netsuite.finance`](ballerina/finance) | Accounts, journals, banking, budgets, currencies, taxes, payment instruments and revenue recognition | 52 | 284 |
 | [`ballerinax/netsuite.billing`](ballerina/billing) | Billing accounts, schedules, charges, subscriptions, price plans and usage | 12 | 72 |
 | [`ballerinax/netsuite.hr`](ballerina/hr) | Employees, payroll, time tracking, time off and expenses | 11 | 65 |
 | [`ballerinax/netsuite.projects`](ballerina/projects) | Projects, project tasks, resource allocations and construction contracts | 8 | 52 |
-| [`ballerinax/netsuite.company`](ballerina/company) | Subsidiaries, departments, classes, locations and websites | 5 | 30 |
+| [`ballerinax/netsuite.company`](ballerina/company) | Subsidiaries, departments, classes, locations and websites | 5 | 25 |
 
 The area connectors have operations such as `createSalesOrder`, `getVendor` and `transformSalesOrderToInvoice`: the `get`, `list`, `create`, `update`, `upsert` and `delete` operations that NetSuite offers for each record type, and a `transform` operation for each record that NetSuite can create from it. They take the same configuration as `ballerinax/netsuite` and depend on it.
 

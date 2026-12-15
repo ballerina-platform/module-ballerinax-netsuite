@@ -2681,16 +2681,6 @@ public isolated client class Client {
         return self.genericClient->listRecords("inventoryNumber", queries);
     }
 
-    # Creates an inventory number.
-    #
-    # + payload - Fields of the inventory number
-    # + options - Options of the request
-    # + return - The ID and URL of the new inventory number, or a `netsuite:Error`
-    remote isolated function createInventoryNumber(InventoryNumber payload, *netsuite:CreateOptions options)
-            returns netsuite:RecordLocation|netsuite:Error {
-        return self.genericClient->createRecord("inventoryNumber", payload, options);
-    }
-
     # Updates the given fields of an inventory number.
     #
     # + id - Internal ID of the inventory number, or its external ID prefixed with `eid:`
@@ -2700,25 +2690,6 @@ public isolated client class Client {
     remote isolated function updateInventoryNumber(string id, InventoryNumber payload, *netsuite:UpdateOptions options)
             returns netsuite:Error? {
         return self.genericClient->updateRecord("inventoryNumber", id, payload, options);
-    }
-
-    # Creates the inventory number with the given external ID, or updates it if it exists.
-    #
-    # + externalId - External ID of the inventory number, with or without the `eid:` prefix
-    # + payload - Fields of the inventory number
-    # + options - Options of the request
-    # + return - The ID and URL of the inventory number if NetSuite returns them, or a `netsuite:Error`
-    remote isolated function upsertInventoryNumber(string externalId, InventoryNumber payload, *netsuite:UpdateOptions options)
-            returns netsuite:RecordLocation|netsuite:Error? {
-        return self.genericClient->upsertRecord("inventoryNumber", externalId, payload, options);
-    }
-
-    # Deletes an inventory number.
-    #
-    # + id - Internal ID of the inventory number, or its external ID prefixed with `eid:`
-    # + return - A `netsuite:Error` if the deletion fails
-    remote isolated function deleteInventoryNumber(string id) returns netsuite:Error? {
-        return self.genericClient->deleteRecord("inventoryNumber", id);
     }
 
     # Gets an inventory status.

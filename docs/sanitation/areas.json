@@ -38,7 +38,7 @@
       "SalesPriceRule",
       "SalesPriceRuleEntry"
     ],
-    "operations": 232,
+    "operations": 230,
     "types": 259
   },
   "crm": {
@@ -154,7 +154,7 @@
       "TransferOrder",
       "IntercompanyTransferOrder"
     ],
-    "operations": 292,
+    "operations": 289,
     "types": 347
   },
   "manufacturing": {
@@ -302,7 +302,7 @@
       "Location",
       "WebSite"
     ],
-    "operations": 30,
+    "operations": 25,
     "types": 22
   }
 }

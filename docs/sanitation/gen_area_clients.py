@@ -8,6 +8,10 @@ schemas of the record types. The output is the input of gen_area_packages.py.
 """
 import json, os, re, sys
 
+# With -I, Python does not look for modules in the directory of the script
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from extract_operations import validate
+
 # module name, label, summary of the records, record types
 AREAS = [
     ('sales', 'Sales', 'customers, contacts, opportunities, estimates, sales orders, fulfillments, invoices, payments, refunds and returns',
@@ -107,6 +111,9 @@ LICENSE = '''// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com).
 // This file is generated from the paths of the NetSuite REST record service specification.
 '''
 
+# Record types that do not work with an external ID
+NO_EXTERNAL_ID = {'webSite'}
+
 def pascal(name): return name[:1].upper() + name[1:]
 def article(noun): return 'an' if noun[0] in 'aeiou' or noun.startswith('HCM') else 'a'
 
@@ -134,13 +141,15 @@ def generate(area, label, summary, records, port, paths, schemas, bal_dir, all_r
         coll, item = paths.get('/' + rec, {}), paths.get('/' + rec + '/{id}', {})
         a = article(noun)
         field = payload_field(schemas[T])
+        id_doc = (f'Internal ID of the {noun}' if rec in NO_EXTERNAL_ID
+                  else f'Internal ID of the {noun}, or its external ID prefixed with `eid:`')
         body = '{%s: "value"}' % field if field else '{}'
         calls = []
         if 'get' in item:
             ops.append(f"""
     # Gets {a} {noun}.
     #
-    # + id - Internal ID of the {noun}, or its external ID prefixed with `eid:`
+    # + id - {id_doc}
     # + queries - Query options
     # + return - The {noun}, or a `netsuite:Error`
     remote isolated function get{T}(string id, *netsuite:GetRecordQueries queries)
@@ -183,7 +192,7 @@ def generate(area, label, summary, records, port, paths, schemas, bal_dir, all_r
             ops.append(f"""
     # Updates the given fields of {a} {noun}.
     #
-    # + id - Internal ID of the {noun}, or its external ID prefixed with `eid:`
+    # + id - {id_doc}
     # + payload - Fields to change
     # + options - Options of the request
     # + return - A `netsuite:Error` if the update fails
@@ -212,7 +221,7 @@ def generate(area, label, summary, records, port, paths, schemas, bal_dir, all_r
             ops.append(f"""
     # Deletes {a} {noun}.
     #
-    # + id - Internal ID of the {noun}, or its external ID prefixed with `eid:`
+    # + id - {id_doc}
     # + return - A `netsuite:Error` if the deletion fails
     remote isolated function delete{T}(string id) returns netsuite:Error? {{
         return self.genericClient->deleteRecord("{rec}", id);
@@ -225,7 +234,7 @@ def generate(area, label, summary, records, port, paths, schemas, bal_dir, all_r
             ops.append(f"""
     # Creates {article(tn)} {tn} from {a} {noun}.
     #
-    # + id - Internal ID of the {noun}, or its external ID prefixed with `eid:`
+    # + id - {id_doc}
     # + payload - Fields to set on the new {tn}
     # + options - Options of the request
     # + return - The ID and URL of the new {tn} if NetSuite returns them, or a `netsuite:Error`
@@ -321,7 +330,7 @@ isolated function assertRequest(string method, string rawPath, json body = ()) {
 
 @test:Config {{}}
 function testInvalidIdIsRejected() {{
-    netsuite:Error? result = areaClient->delete{pascal(records[0])}(" ");
+    netsuite:Error? result = areaClient->delete{pascal(next(r for r in records if 'delete' in paths.get('/' + r + '/{id}', {})))}(" ");
     test:assertTrue(result is netsuite:Error);
 }}
 """
@@ -375,7 +384,9 @@ Custom fields are not declared in the typed records. The records are open, so yo
 
 def main(operations_path, spec_path, bal_dir):
     # operations.json lists the methods that NetSuite offers on each path of the record service
-    paths = {path: dict.fromkeys(methods, {}) for path, methods in json.load(open(operations_path)).items()}
+    operations = json.load(open(operations_path))
+    validate(operations)
+    paths = {path: dict.fromkeys(methods, {}) for path, methods in operations.items()}
     schemas = json.load(open(spec_path))['components']['schemas']
     all_records = sorted({p.split('/')[1] for p in paths})
     assigned = [r for a in AREAS for r in a[3].split()]

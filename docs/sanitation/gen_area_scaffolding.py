@@ -91,7 +91,9 @@ s = re.sub(r"(project\(':netsuite-ballerina:netsuite'\)\.projectDir = file\(\"ba
 open(p, 'w').write(s)
 # gradle.properties
 p = os.path.join(root, 'gradle.properties'); s = open(p).read()
-s = re.sub(r"(netsuiteVersion=[^\n]*\n)((?:\w+Version=1[^\n]*\n)*)", lambda m: m.group(1) + ''.join(f"{a}Version=1.0.0-SNAPSHOT\n" for a in names), s, count=1)
+# A package that is already there keeps its version. A new package starts at 1.0.0
+missing = [a for a in names if not re.search(rf"(?m)^{a}Version=", s)]
+s = re.sub(r"(?m)^(netsuiteBaseVersion=[^\n]*\n)", lambda m: m.group(1) + ''.join(f"{a}Version=1.0.0-SNAPSHOT\n" for a in missing), s, count=1)
 open(p, 'w').write(s)
 # ballerina/build.gradle
 p = os.path.join(root, 'ballerina', 'build.gradle'); s = open(p).read()
