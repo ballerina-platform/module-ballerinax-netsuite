@@ -51,7 +51,7 @@ public function main() returns error? {
     // must be one that can be invoiced before it is fulfilled (see the prerequisites of the example)
     netsuite:RecordLocation?|netsuite:Error invoice = netsuiteClient->transformRecord("salesOrder", created.id,
         "invoice", {"memo": "Invoice of sales order " + created.id});
-    if invoice is netsuite:ApiError {
+    if invoice is netsuite:ApiError && invoice.detail().statusCode >= 400 && invoice.detail().statusCode < 500 {
         // NetSuite refused to bill the order, for example because it is not approved or its item must be
         // fulfilled first. Delete the order that this example created, so that nothing is left behind
         netsuite:Error? deleted = netsuiteClient->deleteRecord("salesOrder", created.id);
@@ -61,7 +61,8 @@ public function main() returns error? {
         return invoice;
     }
     if invoice is netsuite:Error {
-        // The request failed without an answer of NetSuite, so the invoice may or may not exist
+        // The request failed without an answer of NetSuite, or with a server or gateway error, so the invoice
+        // may or may not exist
         io:println(string `The result of billing sales order ${created.id} is unknown. Check the order in NetSuite`);
         return invoice;
     }
