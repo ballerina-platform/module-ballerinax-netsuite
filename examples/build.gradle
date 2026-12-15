@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import org.apache.tools.ant.taskdefs.condition.Os
 import org.gradle.process.ExecOperations
 
 import javax.inject.Inject
@@ -32,12 +31,8 @@ def graalvmFlag = project.hasProperty("balGraalVMTest") ? "--graalvm" : ""
 def runExamples = { String command ->
     execHelper.execOperations.exec {
         workingDir project.projectDir
-        if (Os.isFamily(Os.FAMILY_WINDOWS)) {
-            // The script needs a POSIX shell, such as Git Bash, on the PATH
-            commandLine 'sh', "/c", "chmod +x ./build.sh && ./build.sh ${command} ${graalvmFlag} && exit %%ERRORLEVEL%%"
-        } else {
-            commandLine 'sh', "-c", "chmod +x ./build.sh && ./build.sh ${command} ${graalvmFlag}"
-        }
+        // On Windows, the script needs a POSIX shell, such as Git Bash, on the PATH
+        commandLine 'sh', "-c", "chmod +x ./build.sh && ./build.sh ${command} ${graalvmFlag}"
     }
 }
 

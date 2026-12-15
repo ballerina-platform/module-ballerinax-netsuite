@@ -12,7 +12,7 @@ This example takes an order through to billing in NetSuite. It:
 The example bills a sales order as soon as it creates it. NetSuite does that only when:
 
 - New sales orders are approved when they are created. If your account creates them as **Pending Approval**, approve the order before it is billed, or set the default sales order status to **Pending Fulfillment** at **Setup > Accounting > Accounting Preferences > Order Management**.
-- The item can be invoiced before it is fulfilled. Use a non-inventory or service item, or an account where **Advanced Shipping** is off or **Invoice in Advance of Fulfillment** is on. Otherwise, fulfill the order first by transforming it to an `itemFulfillment`.
+- The item can be invoiced before it is fulfilled. Use an item whose **Can be Fulfilled/Received** box is cleared (a service or non-inventory item can have it checked), or an account where **Advanced Shipping** is off or **Invoice in Advance of Fulfillment** is on. Otherwise, fulfill the order first by transforming it to an `itemFulfillment`.
 
 Follow the [prerequisites](../README.md#prerequisites) of the examples, and create a `Config.toml` file in this directory:
 

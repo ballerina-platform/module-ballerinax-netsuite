@@ -158,7 +158,13 @@ isolated function readJson(http:Response response) returns json|Error {
 // Returns the payload of a response as JSON if it is JSON, as text otherwise, or `()` when there is no body.
 isolated function readJsonOrText(http:Response response) returns json|Error {
     string|http:ClientError text = response.getTextPayload();
-    if text is http:ClientError || text.trim() == "" {
+    if text is http:NoContentError {
+        return ();
+    }
+    if text is http:ClientError {
+        return error Error(string `Failed to read the response of NetSuite: ${text.message()}`, text);
+    }
+    if text.trim() == "" {
         return ();
     }
     json|error payload = text.fromJsonString();
