@@ -41,7 +41,8 @@ service / on new http:Listener(9597) {
         http:Response response = new;
         string recordType = segments[4];
         if request.method == "GET" && segments.length() == 6 {
-            response.setJsonPayload({id: segments[5], links: []});
+            // A record whose `links` field is not a list does not fit the typed record
+            response.setJsonPayload(segments[5] == "bad-format" ? {id: "1", links: "none"} : {id: segments[5], links: []});
         } else if request.method == "GET" {
             response.setJsonPayload({items: [{id: "42", links: []}], count: 1, hasMore: false, offset: 0,
                 totalResults: 1});
@@ -772,4 +773,21 @@ function testEntityGroupOperations() returns error? {
 function testInvalidIdIsRejected() {
     netsuite:Error? result = areaClient->deleteCampaign(" ");
     test:assertTrue(result is netsuite:Error);
+}
+
+@test:Config {}
+function testFieldSelection() returns error? {
+    Campaign fetched = check areaClient->getCampaign("42", fields = ["id", "externalId"]);
+    test:assertEquals(fetched["id"], "42");
+    assertRequest("GET", "/services/rest/record/v1/campaign/42?fields=id%2CexternalId");
+}
+
+@test:Config {}
+function testUnexpectedFormatIsAnError() {
+    Campaign|netsuite:Error result = areaClient->getCampaign("bad-format");
+    if result is netsuite:Error {
+        test:assertTrue(result.message().includes("unexpected format"));
+    } else {
+        test:assertFail("Expected a netsuite:Error");
+    }
 }

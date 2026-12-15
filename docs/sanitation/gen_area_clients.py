@@ -271,6 +271,8 @@ isolated function conversionError(string noun, error cause) returns netsuite:Err
     return error netsuite:Error(string `NetSuite returned a ${noun} in an unexpected format`, cause);
 }
 """
+    first_get_rec = next(r for r in records if 'get' in paths.get('/' + r + '/{id}', {}))
+    first_get = pascal(first_get_rec)
     test = LICENSE + f"""
 import ballerina/http;
 import ballerina/test;
@@ -296,7 +298,8 @@ service / on new http:Listener({port}) {{
         http:Response response = new;
         string recordType = segments[4];
         if request.method == "GET" && segments.length() == 6 {{
-            response.setJsonPayload({{id: segments[5], links: []}});
+            // A record whose `links` field is not a list does not fit the typed record
+            response.setJsonPayload(segments[5] == "bad-format" ? {{id: "1", links: "none"}} : {{id: segments[5], links: []}});
         }} else if request.method == "GET" {{
             response.setJsonPayload({{items: [{{id: "42", links: []}}], count: 1, hasMore: false, offset: 0,
                 totalResults: 1}});
@@ -332,6 +335,23 @@ isolated function assertRequest(string method, string rawPath, json body = ()) {
 function testInvalidIdIsRejected() {{
     netsuite:Error? result = areaClient->delete{pascal(next(r for r in records if 'delete' in paths.get('/' + r + '/{id}', {})))}(" ");
     test:assertTrue(result is netsuite:Error);
+}}
+
+@test:Config {{}}
+function testFieldSelection() returns error? {{
+    netsuite:{first_get} fetched = check areaClient->get{first_get}("42", fields = ["id", "externalId"]);
+    test:assertEquals(fetched["id"], "42");
+    assertRequest("GET", "/services/rest/record/v1/{first_get_rec}/42?fields=id%2CexternalId");
+}}
+
+@test:Config {{}}
+function testUnexpectedFormatIsAnError() {{
+    netsuite:{first_get}|netsuite:Error result = areaClient->get{first_get}("bad-format");
+    if result is netsuite:Error {{
+        test:assertTrue(result.message().includes("unexpected format"));
+    }} else {{
+        test:assertFail("Expected a netsuite:Error");
+    }}
 }}
 """
     record_list = ', '.join('`%s`' % pascal(r) for r in records)
