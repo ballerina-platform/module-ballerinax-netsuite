@@ -394,8 +394,8 @@ public type Classification record {
 };
 
 public type EnumValue record {
-    # Internal identifier of the value
-    string? id?;
+    # Internal identifier of the value. NetSuite returns a boolean for a field that holds a yes or no choice
+    string|boolean? id?;
     # Display name of the value
     string? refName?;
 };

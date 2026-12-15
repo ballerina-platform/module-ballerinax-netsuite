@@ -42,3 +42,5 @@ The packages of the business areas (`ballerina/sales`, `ballerina/finance` and s
 2. Generate the client and the tests of each area from the paths of the sanitized specification with `docs/sanitation/gen_area_clients.py`. Each record type is assigned to one area, and an operation is generated only for a path and method that the specification has.
 
 3. Generate the packages with `docs/sanitation/gen_area_packages.py` and `docs/sanitation/gen_area_scaffolding.py`. Each package gets its client, its tests, only the record types that its operations use, a `docs.json` file, and a README from `build-config/resources/README.md`. A record type that several areas use is repeated in each of them, so the packages do not depend on each other.
+
+The scripts make one change to the generated types: the `id` of `EnumValue` accepts a boolean as well as a string. NetSuite returns a boolean `id` in the enumeration value of a yes or no field, for example `dateDriven` of a payment term, although the specification declares a string.

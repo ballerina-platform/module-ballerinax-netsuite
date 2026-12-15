@@ -63,6 +63,17 @@ def parse_types(path):
         i = end + 1
     return blocks
 
+def fix_enum_value(block):
+    """NetSuite returns a boolean `id` in the enumeration value of a yes or no field (for example `dateDriven`
+    of a payment term), which the specification declares as a string."""
+    if not block.split('public type ')[1].startswith('EnumValue '):
+        return block
+    fixed = block.replace('    # Internal identifier of the value\n    string? id?;',
+                          '    # Internal identifier of the value. NetSuite returns a boolean for a field that holds a yes or no choice\n'
+                          '    string|boolean? id?;')
+    assert fixed != block
+    return fixed
+
 def references(block, names):
     code = '\n'.join(l for l in block.split('\n')[1:] if not l.lstrip().startswith('#'))
     return {t for t in re.findall(r'\b[A-Z]\w*\b', code) if t in names}
@@ -134,7 +145,7 @@ public type GetQueries record {|
     string[] fields?;
 |};
 ''']
-        types += [blocks[name] + '\n' for name in sorted(local)]
+        types += [fix_enum_value(blocks[name]) + '\n' for name in sorted(local)]
         open(os.path.join(out, 'types.bal'), 'w').write('\n'.join(types))
         record_types = re.findall(r'remote isolated function get(\w+)\(', client)
         summary[area] = {'label': label, 'records': records, 'recordTypes': record_types,
