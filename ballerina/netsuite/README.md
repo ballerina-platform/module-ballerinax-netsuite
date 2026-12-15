@@ -151,15 +151,22 @@ NetSuite accepts no new integrations that use token-based authentication from re
 ### Step 3: Call an operation
 
 ```ballerina
+// The fields of a customer that the program uses
+type Customer record {
+    string id?;
+    string companyName?;
+    string email?;
+};
+
 public function main() returns error? {
-    netsuite:RecordLocation created = check netsuiteClient->createRecord("customer", <netsuite:Customer>{
-        companyName: "Glenrock General Hospital",
-        email: "alan.smith@example.com",
-        subsidiary: {id: "1"}
+    netsuite:RecordLocation created = check netsuiteClient->createRecord("customer", {
+        "companyName": "Glenrock General Hospital",
+        "email": "alan.smith@example.com",
+        "subsidiary": {"id": "1"}
     });
 
     map<json> result = check netsuiteClient->getRecord("customer", created.id);
-    netsuite:Customer customer = check result.cloneWithType();
+    Customer customer = check result.cloneWithType();
 }
 ```
 
@@ -173,41 +180,13 @@ bal run
 
 Every record operation takes the record type as a string, such as `customer`, `salesOrder` or `customrecord_project_risk`, so it works with every record type of your account, custom ones included.
 
-Payloads are open records, so you can pass a typed record or any other record or map. Results are JSON objects, which you convert to a typed record with `cloneWithType`.
-
-The module provides typed records for the 226 standard record types of the REST record service, for example `Customer`, `SalesOrder`, `Invoice`, `Vendor`, `PurchaseOrder`, `InventoryItem`, `JournalEntry` and `Employee`. The record types that an account offers depend on the features enabled in it. The typed records hold the standard fields. Custom fields (`custbody_*`, `custentity_*` and so on) are not declared, but because the records are open you read and write them as rest fields:
-
-```ballerina
-netsuite:Customer customer = {companyName: "Acme", "custentity_loyalty_tier": "Gold"};
-anydata tier = customer["custentity_loyalty_tier"];
-```
+Payloads are open records, so you can pass a record or a map. Results are JSON objects (`map<json>`). To work with typed fields, define a record type with the fields you need and convert the result with `cloneWithType`, as in the quickstart. Custom fields (`custbody_*`, `custentity_*` and so on) are ordinary fields of the payload and of the result.
 
 Use `getRecordMetadata` to get the full schema of a record type in your account.
 
-## Modules
-
-| Module | Records | Record types | Operations |
-| --- | --- | --- | --- |
-| `ballerinax/netsuite` | Every standard and custom record type, with the record type as a parameter, plus batch operations, SuiteQL, metadata and RESTlets | All | 28 |
-| `ballerinax/netsuite.sales` | Customers, contacts, opportunities, estimates, sales orders, fulfillments, invoices, payments, refunds and returns | 34 | 232 |
-| `ballerinax/netsuite.crm` | Campaigns, support cases, activities and messages | 28 | 167 |
-| `ballerinax/netsuite.purchasing` | Vendors, purchase orders, receipts, vendor bills, payments, credits and returns | 16 | 110 |
-| `ballerinax/netsuite.inventory` | Items, bins, stock adjustments, counts and transfers | 48 | 292 |
-| `ballerinax/netsuite.manufacturing` | Bills of materials, routings, work orders and assembly builds | 12 | 77 |
-| `ballerinax/netsuite.finance` | Accounts, journals, banking, budgets, currencies, taxes, payment instruments and revenue recognition | 52 | 284 |
-| `ballerinax/netsuite.billing` | Billing accounts, schedules, charges, subscriptions, price plans and usage | 12 | 72 |
-| `ballerinax/netsuite.hr` | Employees, payroll, time tracking, time off and expenses | 11 | 65 |
-| `ballerinax/netsuite.projects` | Projects, project tasks, resource allocations and construction contracts | 8 | 52 |
-| `ballerinax/netsuite.company` | Subsidiaries, departments, classes, locations and websites | 5 | 30 |
-
-The area modules have typed, named operations, for example `createSalesOrder`, `getVendor` and `transformSalesOrderToInvoice`: the `get`, `list`, `create`, `update`, `upsert` and `delete` operations that NetSuite offers for each record type, and a `transform` operation for each record that NetSuite can create from it. All modules take the same configuration.
-
-Batch operations, attaching and detaching records, forms, SuiteQL and custom records are available only in the `ballerinax/netsuite` module.
-
 ## Operations
 
-The `ballerinax/netsuite` module has these operations.
-
+The `ballerinax/netsuite` package has these operations.
 
 | Area | Operations |
 | --- | --- |
@@ -226,13 +205,14 @@ An error response of NetSuite is returned as a `netsuite:ApiError`, whose detail
 
 - OAuth 2.0 token requests are signed with RSASSA-PSS (PS256), so the certificate must have an RSA key. Elliptic curve keys are not supported.
 - Sub-resource paths, such as `customer/{id}/addressBook`, have no dedicated operation. Use `expandSubResources` of `getRecord` to read sublists and subrecords, and send them in the record payload to change them.
+- SuiteQL queries are sent as written. The REST query service has no bind parameters, so validate or escape values that come from outside your program before you put them in a query.
+- The retry configuration is not supported with token-based authentication, because every attempt needs a new signature. It works with OAuth 2.0.
 - The SOAP-only operations of earlier versions have no REST equivalent in NetSuite. Use a RESTlet for functionality that the REST record service does not provide.
 
 ## Examples
 
 The `netsuite` connector provides practical examples that illustrate its usage in various scenarios. Explore these [examples](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples).
 
-1. [Customer management](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/customer-management): upsert a customer by external ID, read it back as a typed record and query customers with SuiteQL.
+1. [Customer management](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/customer-management): upsert a customer by external ID, read it back as a record and query customers with SuiteQL.
 2. [Order to invoice](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/order-to-invoice): create a sales order, transform it into an invoice and update customers in a batch job.
-3. [Sales order processing](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/sales-order-processing): use the typed operations of the `netsuite.sales` module to create, fulfill and bill a sales order.
-4. [Custom record operations](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/custom-record-operations): create, update, upsert, batch create and delete records of a custom record type, without touching standard records.
+3. [Custom record operations](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/custom-record-operations): create, update, upsert, batch create and delete records of a custom record type, without touching standard records.

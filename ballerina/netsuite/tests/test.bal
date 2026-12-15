@@ -624,12 +624,12 @@ function testSystemOperations() returns error? {
 function testSuiteQlPaging() returns error? {
     int before = mockState.requestCount();
     stream<map<json>, Error?> rows = check oauthClient->executeSuiteQL(
-        "SELECT id, companyname FROM customer WHERE id BETWEEN ? AND ?", [1, "5"], pageSize = 2);
+        "SELECT id, companyname FROM customer WHERE id BETWEEN 1 AND 5", pageSize = 2);
     ReceivedRequest first = mockState.lastRequest();
     test:assertEquals(first.method, "POST");
     test:assertEquals(first.rawPath, "/services/rest/query/v1/suiteql?limit=2&offset=0");
     test:assertEquals(first.headers["Prefer"], "transient");
-    test:assertEquals(first.body, {q: "SELECT id, companyname FROM customer WHERE id BETWEEN ? AND ?", params: ["1", "5"]});
+    test:assertEquals(first.body, {q: "SELECT id, companyname FROM customer WHERE id BETWEEN 1 AND 5"});
     string[] names = check from map<json> row in rows
         select (check row.companyname).toString();
     test:assertEquals(names, ["Customer 1", "Customer 2", "Customer 3", "Customer 4", "Customer 5"]);
@@ -840,3 +840,40 @@ function testConnectionFailure() returns error? {
     test:assertTrue(result is Error);
     test:assertFalse(result is ApiError);
 }
+
+@test:Config {groups: ["unit"]}
+function testRetryConfigIsRejectedWithTokenBasedAuth() {
+    Client|Error result = new ({
+        accountId: "1234567",
+        auth: {consumerKey: "ck", consumerSecret: "cs", tokenId: "ti", tokenSecret: "ts"},
+        retryConfig: {count: 2}
+    });
+    test:assertTrue(result is Error);
+    if result is Error {
+        test:assertTrue(result.message().includes("not supported with token-based authentication"));
+    }
+}
+
+@test:Config {groups: ["unit"]}
+function testNormalizeUrlDropsTheDefaultPort() {
+    test:assertEquals(normalizeUrl("HTTPS://Example.COM:443/Services/rest"), "https://example.com/Services/rest");
+    test:assertEquals(normalizeUrl("http://Example.com:80"), "http://example.com");
+    test:assertEquals(normalizeUrl("http://localhost:9595/a"), "http://localhost:9595/a");
+}
+
+// A record type of the test, as an application would define for the fields it uses.
+type Reference record {
+    string id?;
+    string refName?;
+};
+
+type Customer record {
+    string id?;
+    string companyName?;
+    string email?;
+    string? fax?;
+    boolean isInactive?;
+    decimal balance?;
+    Reference entityStatus?;
+    Reference subsidiary?;
+};

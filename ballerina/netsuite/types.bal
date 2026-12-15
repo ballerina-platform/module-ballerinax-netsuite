@@ -42,7 +42,9 @@ public type ConnectionConfig record {|
     http:Compression compression = http:COMPRESSION_AUTO;
     # Configurations associated with the behaviour of the Circuit Breaker
     http:CircuitBreakerConfig circuitBreaker?;
-    # Configurations associated with retrying
+    # Configurations associated with retrying. Not supported with token-based authentication, where every
+    # attempt needs a new signature. A retried `POST` can create a record twice, so retry only the status
+    # codes that are safe for your requests
     http:RetryConfig retryConfig?;
     # Configurations associated with inbound response size limits
     http:ResponseLimitConfigs responseLimits = {};
@@ -323,3 +325,11 @@ public type Error distinct error;
 
 # An error response of NetSuite.
 public type ApiError distinct (Error & error<ApiErrorDetails>);
+
+# A link of a NetSuite REST resource.
+public type Link record {
+    # URL of the linked resource
+    string? href?;
+    # Relation of the linked resource to this one, for example `self` or `next`
+    string? rel?;
+};

@@ -16,9 +16,7 @@
  * under the License.
  */
 
-plugins {
-    id 'net.researchgate.release'
-}
+description = 'Ballerina - Oracle NetSuite connectors'
 
 allprojects {
     group = project.group
@@ -55,25 +53,11 @@ allprojects {
     }
 }
 
-def moduleVersion = project.version.replace("-SNAPSHOT", "")
-
-if (!tasks.names.contains('build')) {
-    tasks.register('build') {
-        dependsOn(':netsuite-ballerina:build')
-    }
-} else {
-    tasks.named('build') {
-        dependsOn(':netsuite-ballerina:build')
-    }
+task clean {
 }
 
-release {
-    buildTasks = ['build']
-    failOnSnapshotDependencies = true
-    versionPropertyFile = 'gradle.properties'
-    tagTemplate = 'v${version}'
-    git {
-        requireBranch = "release-${moduleVersion}"
-        pushToRemote = 'origin'
-    }
+task build {
+    dependsOn(':netsuite-sanitation:build')
+    dependsOn(':netsuite-ballerina:build')
+    dependsOn(':netsuite-examples:build')
 }

@@ -22,6 +22,15 @@ configurable string clientId = ?;
 configurable string certificateId = ?;
 configurable string privateKeyPath = ?;
 
+// The fields of a customer that this example uses. The other fields that NetSuite returns are ignored
+type Customer record {
+    string id?;
+    string companyName?;
+    string email?;
+    string phone?;
+    record {string id?; string refName?;} subsidiary?;
+};
+
 final netsuite:Client netsuiteClient = check new ({
     accountId,
     auth: {
@@ -33,7 +42,7 @@ final netsuite:Client netsuiteClient = check new ({
 
 public function main() returns error? {
     // Create the customer with the external ID CRM-1001, or update it if it exists
-    netsuite:Customer customer = {
+    Customer customer = {
         companyName: "Glenrock General Hospital",
         email: "alan.smith@example.com",
         phone: "555-0100",
@@ -41,9 +50,9 @@ public function main() returns error? {
     };
     _ = check netsuiteClient->upsertRecord("customer", "CRM-1001", customer);
 
-    // Read the customer back by its external ID as a typed record
+    // Read the customer back by its external ID, and convert it to the record type of this example
     map<json> result = check netsuiteClient->getRecord("customer", "eid:CRM-1001");
-    netsuite:Customer saved = check result.cloneWithType();
+    Customer saved = check result.cloneWithType();
     io:println(string `Customer ${saved?.id ?: ""}: ${saved?.companyName ?: ""} (${saved?.email ?: ""})`);
 
     // Change one field
@@ -51,7 +60,7 @@ public function main() returns error? {
 
     // Query customers with SuiteQL. The stream fetches the next page when it needs it
     stream<map<json>, netsuite:Error?> rows = check netsuiteClient->executeSuiteQL(
-        "SELECT id, companyname, email FROM customer WHERE email LIKE ? ORDER BY id", ["%@example.com"], 100);
+        "SELECT id, companyname, email FROM customer WHERE email LIKE '%@example.com' ORDER BY id", 100);
     check from map<json> row in rows
         do {
             io:println(row);

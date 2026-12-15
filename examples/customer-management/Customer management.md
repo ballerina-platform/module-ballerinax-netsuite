@@ -3,7 +3,7 @@
 This example keeps a customer of an external system in sync with NetSuite. It:
 
 1. Creates the customer with the external ID `CRM-1001`, or updates it if it exists (`upsertRecord`).
-2. Reads the customer back by its external ID and converts it to the typed `netsuite:Customer` record (`getRecord`).
+2. Reads the customer back by its external ID and converts it to the `Customer` record type of the example (`getRecord`).
 3. Changes one field of the customer (`updateRecord`).
 4. Lists customers with a SuiteQL query that uses a bound parameter (`executeSuiteQL`).
 

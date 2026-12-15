@@ -29,9 +29,15 @@ plugins {
 
 rootProject.name = 'module-ballerinax-netsuite'
 
+include ':netsuite-sanitation'
 include ':netsuite-ballerina'
+include ':netsuite-ballerina:netsuite'
+include ':netsuite-examples'
 
+project(':netsuite-sanitation').projectDir = file("docs/sanitation")
 project(':netsuite-ballerina').projectDir = file("ballerina")
+project(':netsuite-ballerina:netsuite').projectDir = file("ballerina/netsuite")
+project(':netsuite-examples').projectDir = file("examples")
 
 develocity {
     buildScan {

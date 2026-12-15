@@ -30,44 +30,31 @@ esac
 # Optional GraalVM flag, forwarded from the Gradle build
 GRAALVM_FLAG="${2:-}"
 
-# Read Ballerina package name from Ballerina.toml
-if [[ ! -f "$BAL_HOME_DIR/Ballerina.toml" ]]; then
-  echo "Error: Ballerina.toml not found in $BAL_HOME_DIR"
-  exit 1
-fi
-BAL_PACKAGE_NAME=$(awk -F'"' '/^name/ {print $2}' "$BAL_HOME_DIR/Ballerina.toml")
-
-# Push the package to the local repository
-echo "Packing and pushing the Ballerina package..."
-cd "$BAL_HOME_DIR"
-bal pack
-bal push --repository=local
-
 # Remove cache directories in the central repository
 echo "Cleaning cache directories in the central repository..."
 while IFS= read -r -d '' dir; do
   rm -r "$dir"
-  echo "Removed cache directory: $dir"
-done < <(find "$BAL_CENTRAL_DIR" -type d -name "cache-*" -print0 2>/dev/null)
-echo "Successfully cleaned the cache directories."
+done < <(find "$BAL_CENTRAL_DIR" -maxdepth 1 -type d -name "cache-*" -print0 2>/dev/null)
 
-# Create the package directory in the central repository
-echo "Updating the central repository..."
-BAL_DESTINATION_DIR="$BAL_CENTRAL_DIR/bala/ballerinax/$BAL_PACKAGE_NAME"
-BAL_SOURCE_DIR="$HOME/.ballerina/repositories/local/bala/ballerinax/$BAL_PACKAGE_NAME"
-mkdir -p "$BAL_DESTINATION_DIR"
-if [[ -d "$BAL_DESTINATION_DIR" ]]; then
-  rm -r "$BAL_DESTINATION_DIR"
-fi
-if [[ -d "$BAL_SOURCE_DIR" ]]; then
+# Pack every package of the repository and make it resolvable from the local and central repositories
+for dir in "$BAL_HOME_DIR"/*/; do
+  dir="${dir%/}"
+  if [[ ! -f "$dir/Ballerina.toml" ]]; then
+    continue
+  fi
+  # Only the first `name` line is the package name
+  BAL_PACKAGE_NAME=$(awk -F'"' '/^name/ {print $2; exit}' "$dir/Ballerina.toml")
+  echo "Packing and pushing $BAL_PACKAGE_NAME..."
+  (cd "$dir" && bal pack && bal push --repository=local)
+
+  BAL_DESTINATION_DIR="$BAL_CENTRAL_DIR/bala/ballerinax/$BAL_PACKAGE_NAME"
+  BAL_SOURCE_DIR="$HOME/.ballerina/repositories/local/bala/ballerinax/$BAL_PACKAGE_NAME"
+  mkdir -p "$BAL_CENTRAL_DIR/bala/ballerinax"
+  if [[ -d "$BAL_DESTINATION_DIR" ]]; then
+    rm -r "$BAL_DESTINATION_DIR"
+  fi
   cp -r "$BAL_SOURCE_DIR" "$BAL_DESTINATION_DIR"
-  echo "Successfully updated the local central repository."
-else
-  echo "Warning: Source directory $BAL_SOURCE_DIR does not exist."
-fi
-
-echo "Source Directory: $BAL_SOURCE_DIR"
-echo "Destination Directory: $BAL_DESTINATION_DIR"
+done
 
 # Loop through examples in the examples directory and execute the command
 echo "Processing examples in the examples directory..."
@@ -81,10 +68,5 @@ for dir in "$BAL_EXAMPLES_DIR"/*/; do
   echo "Processing example: $dir"
   (cd "$dir" && bal "$BAL_CMD" $GRAALVM_FLAG)
 done
-
-# Remove generated JAR files in the Ballerina home directory
-echo "Cleaning up generated JAR files..."
-find "$BAL_HOME_DIR" -maxdepth 1 -type f -name "*.jar" -exec rm {} \;
-echo "Successfully removed generated JAR files."
 
 echo "Script execution completed successfully."

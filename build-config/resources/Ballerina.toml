@@ -1,13 +1,12 @@
 [package]
 distribution = "2201.12.0"
 org = "ballerinax"
-name = "netsuite"
+name = "@package.name@"
 version = "@toml.version@"
 license = ["Apache-2.0"]
 authors = ["Ballerina"]
-keywords = ["Business Management/ERP", "Cost/Paid", "Area/ERP & Business Operations", "Type/Connector", "Name/Oracle NetSuite", "Vendor/Oracle", "NetSuite", "ERP", "SuiteTalk", "SuiteQL"]
-icon = "icon.png"
-export = ["netsuite", "netsuite.sales", "netsuite.crm", "netsuite.purchasing", "netsuite.inventory", "netsuite.manufacturing", "netsuite.finance", "netsuite.billing", "netsuite.hr", "netsuite.projects", "netsuite.company"]
+keywords = ["Business Management/ERP", "Cost/Paid", "Area/ERP & Business Operations", "Type/Connector", "Name/@display.name@", "Vendor/Oracle", @keywords@]
+icon = "../icon.png"
 repository = "https://github.com/ballerina-platform/module-ballerinax-netsuite"
 
 [build-options]

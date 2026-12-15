@@ -54,19 +54,21 @@ public function main() returns error? {
 
     // Create three records in one asynchronous batch job, and wait for it
     netsuite:AsyncJobReference job = check netsuiteClient->createRecords(recordType, [
-        {"name": "connector-test-b1"},
-        {"name": "connector-test-b2"},
-        {"name": "connector-test-b3"}
+        {"name": "connector-test-b1", "externalId": "connector-test-ext-b1"},
+        {"name": "connector-test-b2", "externalId": "connector-test-ext-b2"},
+        {"name": "connector-test-b3", "externalId": "connector-test-ext-b3"}
     ]);
     check waitForJob(job.jobId);
     netsuite:RecordCollection all = check netsuiteClient->listRecords(recordType);
-    io:println("Records after the batch job: ", all.items.length());
+    io:println("Records of the type after the batch job: ", all.items.length());
 
-    // Delete every record that this example created
-    foreach map<json> item in all.items {
-        check netsuiteClient->deleteRecord(recordType, (check item.id).toString());
+    // Delete only the records that this example created, by their external IDs. Other records of the
+    // type are left as they are
+    foreach string externalId in ["connector-test-ext-1", "connector-test-ext-2", "connector-test-ext-b1",
+        "connector-test-ext-b2", "connector-test-ext-b3"] {
+        check netsuiteClient->deleteRecord(recordType, string `eid:${externalId}`);
     }
-    io:println("Deleted the records");
+    io:println("Deleted the records of this example");
 }
 
 function waitForJob(string jobId) returns error? {

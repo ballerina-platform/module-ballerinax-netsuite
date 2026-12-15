@@ -37,7 +37,7 @@ final netsuite:Client netsuiteClient = check new ({
 
 public function main() returns error? {
     // Create a sales order with one line
-    netsuite:SalesOrder salesOrder = {
+    map<json> salesOrder = {
         entity: {id: customerId},
         memo: "Created by the Ballerina NetSuite connector",
         item: {

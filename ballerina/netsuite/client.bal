@@ -35,6 +35,11 @@ public isolated client class Client {
     # + return - A `netsuite:Error` if the initialization fails
     public isolated function init(ConnectionConfig config) returns Error? {
         string host = check accountHost(config.accountId);
+        if config.auth is TokenBasedAuthConfig && config?.retryConfig !is () {
+            // A retried request would repeat the nonce and timestamp of its signature, which NetSuite rejects
+            return error Error("The retry configuration is not supported with token-based authentication, "
+                + "because every attempt needs a new signature");
+        }
         string? serviceUrl = config?.serviceUrl;
         string? restletUrl = config?.restletUrl;
         self.serviceUrl = trimBaseUrl(serviceUrl ?: string `https://${host}.suitetalk.api.netsuite.com`);
@@ -88,8 +93,7 @@ public isolated client class Client {
     # + recordType - Record type, for example `customer` or `salesOrder`
     # + id - Internal ID of the record, or its external ID prefixed with `eid:`
     # + queries - Query options
-    # + return - The record, or a `netsuite:Error`. Convert it to a typed record with `cloneWithType`,
-    # for example `netsuite:Customer customer = check result.cloneWithType();`
+    # + return - The record, or a `netsuite:Error`. Convert it to a record type of your own with `cloneWithType`
     remote isolated function getRecord(string recordType, string id, *GetRecordQueries queries)
             returns map<json>|Error {
         string path = check recordPath(recordType, id);
@@ -408,23 +412,19 @@ public isolated client class Client {
     # Runs a SuiteQL query and returns the rows as a stream, which fetches the next page when it needs it.
     # NetSuite returns at most 100,000 rows for a query.
     #
-    # + query - SuiteQL query, for example `SELECT id, companyname FROM customer WHERE email LIKE ?`
-    # + params - Values of the `?` placeholders of the query, in order
+    # + query - SuiteQL query, for example `SELECT id, companyname FROM customer WHERE isinactive = 'F'`
     # + pageSize - Number of rows to fetch in a request (1 to 1000)
     # + return - A stream of rows, or a `netsuite:Error` if the query fails
-    remote isolated function executeSuiteQL(string query, (string|int|decimal|boolean)[] params = [],
-            int pageSize = 1000) returns stream<map<json>, Error?>|Error {
+    remote isolated function executeSuiteQL(string query, int pageSize = 1000)
+            returns stream<map<json>, Error?>|Error {
         if query.trim() == "" {
             return error Error("The SuiteQL query must not be empty");
         }
         if pageSize < 1 || pageSize > 1000 {
             return error Error("The page size of a SuiteQL query must be between 1 and 1000");
         }
-        json[] bound = from string|int|decimal|boolean param in params
-            select param.toString();
-        json[] & readonly boundParams = bound.cloneReadOnly();
-        SuiteQlPage firstPage = check self.fetchSuiteQlPage(query, boundParams, pageSize, 0);
-        SuiteQlStream rows = new (self, query, boundParams, pageSize, firstPage);
+        SuiteQlPage firstPage = check self.fetchSuiteQlPage(query, pageSize, 0);
+        SuiteQlStream rows = new (self, query, pageSize, firstPage);
         stream<map<json>, Error?> result = new (rows);
         return result;
     }
@@ -503,15 +503,10 @@ public isolated client class Client {
     }
 
     // Fetches one page of the result of a SuiteQL query.
-    isolated function fetchSuiteQlPage(string query, json[] & readonly params, int pageSize, int offset)
-            returns SuiteQlPage|Error {
+    isolated function fetchSuiteQlPage(string query, int pageSize, int offset) returns SuiteQlPage|Error {
         QueryParam[] queryParams = [["limit", pageSize.toString()], ["offset", offset.toString()]];
-        map<json> body = {q: query};
-        if params.length() > 0 {
-            body["params"] = params;
-        }
         http:Response response = check self.send(http:POST, QUERY_PATH, queryParams,
-            {[HEADER_PREFER]: PREFER_TRANSIENT}, body);
+            {[HEADER_PREFER]: PREFER_TRANSIENT}, {q: query});
         return toSuiteQlPage(check readJson(response));
     }
 
@@ -585,18 +580,15 @@ type SuiteQlPage record {
 class SuiteQlStream {
     private final Client netsuite;
     private final string query;
-    private final json[] & readonly params;
     private final int pageSize;
     private map<json>[] items;
     private boolean hasMore;
     private int index = 0;
     private int offset = 0;
 
-    isolated function init(Client netsuite, string query, json[] & readonly params, int pageSize,
-            SuiteQlPage firstPage) {
+    isolated function init(Client netsuite, string query, int pageSize, SuiteQlPage firstPage) {
         self.netsuite = netsuite;
         self.query = query;
-        self.params = params;
         self.pageSize = pageSize;
         self.items = firstPage.items;
         self.hasMore = firstPage.hasMore;
@@ -608,7 +600,7 @@ class SuiteQlStream {
                 return ();
             }
             self.offset += self.pageSize;
-            SuiteQlPage page = check self.netsuite.fetchSuiteQlPage(self.query, self.params, self.pageSize,
+            SuiteQlPage page = check self.netsuite.fetchSuiteQlPage(self.query, self.pageSize,
                 self.offset);
             self.items = page.items;
             self.hasMore = page.hasMore;

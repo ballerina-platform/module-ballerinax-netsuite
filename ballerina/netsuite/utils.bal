@@ -55,7 +55,7 @@ type QueryParam [string, string];
 isolated function percentEncode(string value) returns string|Error {
     string|url:Error encoded = url:encode(value, "UTF-8");
     if encoded is url:Error {
-        return error Error(string `Failed to encode the value '${value}'`, encoded);
+        return error Error("Failed to percent-encode a value", encoded);
     }
     string result = re `\+`.replaceAll(encoded, "%20");
     result = re `\*`.replaceAll(result, "%2A");
@@ -137,9 +137,12 @@ isolated function lastPathSegment(string location) returns string {
 // Returns the JSON payload of a response, or `()` when the response has no body.
 isolated function readJson(http:Response response) returns json|Error {
     string|http:ClientError text = response.getTextPayload();
-    if text is http:ClientError {
+    if text is http:NoContentError {
         // A response without a body, such as a 204
         return ();
+    }
+    if text is http:ClientError {
+        return error Error(string `Failed to read the response of NetSuite: ${text.message()}`, text);
     }
     if text.trim() == "" {
         return ();

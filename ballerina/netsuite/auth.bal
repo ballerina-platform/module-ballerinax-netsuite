@@ -183,10 +183,14 @@ isolated function normalizeUrl(string url) returns string {
         return url;
     }
     int? pathStart = url.indexOf("/", schemeEnd + 3);
-    if pathStart is () {
-        return url.toLowerAscii();
+    string authority = (pathStart is () ? url : url.substring(0, pathStart)).toLowerAscii();
+    // The default port of the scheme is not part of the base string
+    if authority.startsWith("https://") && authority.endsWith(":443") {
+        authority = authority.substring(0, authority.length() - 4);
+    } else if authority.startsWith("http://") && authority.endsWith(":80") {
+        authority = authority.substring(0, authority.length() - 3);
     }
-    return url.substring(0, pathStart).toLowerAscii() + url.substring(pathStart);
+    return pathStart is () ? authority : authority + url.substring(pathStart);
 }
 
 // Returns a random value that is used once in a signed request.

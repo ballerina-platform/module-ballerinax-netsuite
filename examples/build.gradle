@@ -27,61 +27,37 @@ abstract class ExecHelper {
 
 def execHelper = project.objects.newInstance(ExecHelper)
 
-apply plugin: 'java'
+def graalvmFlag = project.hasProperty("balGraalVMTest") ? "--graalvm" : ""
 
-def graalvmFlag = ""
-
-task testExamples {
-    if (project.hasProperty("balGraalVMTest")) {
-        graalvmFlag = "--graalvm"
-    }
-    doLast {
-        try {
-            execHelper.execOperations.exec {
-                workingDir project.projectDir
-                println("Working dir: ${workingDir}")
-                if (Os.isFamily(Os.FAMILY_WINDOWS)) {
-                    commandLine 'cmd', "/c", "build.bat run ${graalvmFlag} && exit %ERRORLEVEL%"
-                } else {
-                    commandLine 'sh', "-c", "chmod +x ./build.sh && ./build.sh run ${graalvmFlag}"
-                }
-            }
-        } catch (Exception e) {
-            println("Example Build failed: " + e.message)
-            throw e
+def runExamples = { String command ->
+    execHelper.execOperations.exec {
+        workingDir project.projectDir
+        if (Os.isFamily(Os.FAMILY_WINDOWS)) {
+            commandLine 'cmd', "/c", "build.bat ${command} && exit %ERRORLEVEL%"
+        } else {
+            commandLine 'sh', "-c", "chmod +x ./build.sh && ./build.sh ${command} ${graalvmFlag}"
         }
     }
 }
 
-task buildExamples {
+// Runs the examples. They call NetSuite, so each example needs a Config.toml with the credentials of an account.
+task test {
+    doLast {
+        runExamples("run")
+    }
+}
+
+// Compiles the examples against the packages of this repository.
+task build {
     gradle.taskGraph.whenReady { graph ->
         if (graph.hasTask(":netsuite-examples:test")) {
-            buildExamples.enabled = false
-        } else {
-            testExamples.enabled = false
+            build.enabled = false
         }
     }
     doLast {
-        try {
-            execHelper.execOperations.exec {
-                workingDir project.projectDir
-                println("Working dir: ${workingDir}")
-                if (Os.isFamily(Os.FAMILY_WINDOWS)) {
-                    commandLine 'cmd', "/c", "build.bat build && exit %ERRORLEVEL%"
-                } else {
-                    commandLine 'sh', "-c", "chmod +x ./build.sh && ./build.sh build"
-                }
-            }
-        } catch (Exception e) {
-            println("Example Build failed: " + e.message)
-            throw e
-        }
+        runExamples("build")
     }
 }
 
-buildExamples.dependsOn ":netsuite-ballerina:build"
-testExamples.dependsOn ":netsuite-ballerina:build"
-
-// TODO: Enable the examples build once https://github.com/ballerina-platform/ballerina-library/issues/6135 is fixed
-// test.dependsOn testExamples
-// build.dependsOn buildExamples
+test.dependsOn ":netsuite-ballerina:build"
+build.dependsOn ":netsuite-ballerina:build"
