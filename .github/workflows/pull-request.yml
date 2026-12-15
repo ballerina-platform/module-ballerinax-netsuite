@@ -6,10 +6,103 @@ concurrency:
 
 on: pull_request
 
+# The packages of the business areas depend on the netsuite package of this repository. The shared
+# template builds each package in a clean container, which gets the netsuite package from Ballerina Central,
+# so it cannot build them against the netsuite package of the pull request. This workflow builds the
+# netsuite package first and makes it available to the builds of the other packages.
 jobs:
-  call_workflow:
-    name: Run PR Build Workflow
-    uses: ballerina-platform/ballerina-library/.github/workflows/s4hana-pr-template.yml@main
-    secrets: inherit
-    with:
-      hana-connector-group: netsuite
+  build-base:
+    name: Build Connectors (netsuite)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: 21.0.3
+      - name: Build the Package
+        env:
+          packageUser: ${{ github.actor }}
+          packagePAT: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./gradlew :netsuite-ballerina:netsuite:build -x test -PbuildUsingDocker=nightly
+          ./gradlew :netsuite-ballerina:netsuite:test -PbuildUsingDocker=nightly
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: netsuite
+          path: ballerina/**/coverage-report.xml
+
+  build-areas:
+    name: Build Connectors
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [sales, crm, purchasing, inventory, manufacturing, finance, billing, hr, projects, company]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Get Ballerina Version
+        run: echo "BAL_VERSION=$(grep -w 'ballerinaLangVersion' gradle.properties | cut -d= -f2 | tr -d '[:space:]')" >> $GITHUB_ENV
+      - name: Set Up Ballerina
+        uses: ballerina-platform/setup-ballerina@v1.1.5
+        with:
+          version: ${{ env.BAL_VERSION }}
+      - name: Make the netsuite package of the pull request available
+        run: |
+          cd ballerina/netsuite
+          bal pack
+          bal push --repository=local
+          mkdir -p "$HOME/.ballerina/repositories/central.ballerina.io/bala/ballerinax"
+          cp -r "$HOME/.ballerina/repositories/local/bala/ballerinax/netsuite" \
+            "$HOME/.ballerina/repositories/central.ballerina.io/bala/ballerinax/netsuite"
+      - name: Build and Test the Package
+        working-directory: ballerina/${{ matrix.directory }}
+        run: |
+          bal pack
+          bal test --code-coverage --coverage-format=xml
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.directory }}
+          path: ballerina/**/coverage-report.xml
+
+  upload-codecov:
+    name: Upload Codecov
+    runs-on: ubuntu-22.04
+    needs: [build-base, build-areas]
+    steps:
+      - name: Download coverage reports
+        uses: actions/download-artifact@v4
+      - name: Generate CodeCov Report
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: ballerina-platform/${{ github.event.repository.name }}
+
+  build-examples:
+    name: Build Examples
+    runs-on: ubuntu-22.04
+    needs: [build-base, build-areas]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Get Ballerina Version
+        run: echo "BAL_VERSION=$(grep -w 'ballerinaLangVersion' gradle.properties | cut -d= -f2 | tr -d '[:space:]')" >> $GITHUB_ENV
+      - name: Set Up Ballerina
+        uses: ballerina-platform/setup-ballerina@v1.1.5
+        with:
+          version: ${{ env.BAL_VERSION }}
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: 21.0.3
+      - name: Build the Examples
+        env:
+          packageUser: ${{ github.actor }}
+          packagePAT: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :netsuite-examples:build :netsuite-sanitation:build -x :netsuite-ballerina:build
