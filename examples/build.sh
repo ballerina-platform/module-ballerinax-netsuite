@@ -37,11 +37,15 @@ while IFS= read -r -d '' dir; do
 done < <(find "$BAL_CENTRAL_DIR" -maxdepth 1 -type d -name "cache-*" -print0 2>/dev/null)
 
 # Pack every package of the repository and make it resolvable from the local and central repositories
+# The netsuite package comes first, because the other packages depend on it
+PACKAGE_DIRS=("$BAL_HOME_DIR/netsuite")
 for dir in "$BAL_HOME_DIR"/*/; do
   dir="${dir%/}"
-  if [[ ! -f "$dir/Ballerina.toml" ]]; then
-    continue
+  if [[ -f "$dir/Ballerina.toml" && "$(basename "$dir")" != "netsuite" ]]; then
+    PACKAGE_DIRS+=("$dir")
   fi
+done
+for dir in "${PACKAGE_DIRS[@]}"; do
   # Only the first `name` line is the package name
   BAL_PACKAGE_NAME=$(awk -F'"' '/^name/ {print $2; exit}' "$dir/Ballerina.toml")
   echo "Packing and pushing $BAL_PACKAGE_NAME..."

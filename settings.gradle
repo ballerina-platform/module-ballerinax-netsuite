@@ -32,11 +32,31 @@ rootProject.name = 'module-ballerinax-netsuite'
 include ':netsuite-sanitation'
 include ':netsuite-ballerina'
 include ':netsuite-ballerina:netsuite'
+include ':netsuite-ballerina:sales'
+include ':netsuite-ballerina:crm'
+include ':netsuite-ballerina:purchasing'
+include ':netsuite-ballerina:inventory'
+include ':netsuite-ballerina:manufacturing'
+include ':netsuite-ballerina:finance'
+include ':netsuite-ballerina:billing'
+include ':netsuite-ballerina:hr'
+include ':netsuite-ballerina:projects'
+include ':netsuite-ballerina:company'
 include ':netsuite-examples'
 
 project(':netsuite-sanitation').projectDir = file("docs/sanitation")
 project(':netsuite-ballerina').projectDir = file("ballerina")
 project(':netsuite-ballerina:netsuite').projectDir = file("ballerina/netsuite")
+project(':netsuite-ballerina:sales').projectDir = file("ballerina/sales")
+project(':netsuite-ballerina:crm').projectDir = file("ballerina/crm")
+project(':netsuite-ballerina:purchasing').projectDir = file("ballerina/purchasing")
+project(':netsuite-ballerina:inventory').projectDir = file("ballerina/inventory")
+project(':netsuite-ballerina:manufacturing').projectDir = file("ballerina/manufacturing")
+project(':netsuite-ballerina:finance').projectDir = file("ballerina/finance")
+project(':netsuite-ballerina:billing').projectDir = file("ballerina/billing")
+project(':netsuite-ballerina:hr').projectDir = file("ballerina/hr")
+project(':netsuite-ballerina:projects').projectDir = file("ballerina/projects")
+project(':netsuite-ballerina:company').projectDir = file("ballerina/company")
 project(':netsuite-examples').projectDir = file("examples")
 
 develocity {

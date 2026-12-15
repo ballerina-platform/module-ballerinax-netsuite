@@ -43,6 +43,7 @@ task updateTomlFiles {
         newBallerinaToml = newBallerinaToml.replace("@toml.version@", moduleVersion)
         newBallerinaToml = newBallerinaToml.replace("@display.name@", "Oracle NetSuite")
         newBallerinaToml = newBallerinaToml.replace("@keywords@", '"NetSuite", "ERP", "SuiteTalk", "SuiteQL"')
+        newBallerinaToml = newBallerinaToml.replace("@dependencies@", "")
         ballerinaTomlFile.text = newBallerinaToml
     }
 }

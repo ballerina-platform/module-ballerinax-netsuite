@@ -5,6 +5,7 @@ The `ballerinax/netsuite` connector provides practical examples that illustrate 
 1. [Customer management](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/customer-management): upsert a customer by external ID, read it back as a record and query customers with SuiteQL.
 2. [Order to invoice](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/order-to-invoice): create a sales order, transform it into an invoice and update customers in a batch job.
 3. [Custom record operations](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/custom-record-operations): create, update, upsert, batch create and delete records of a custom record type, without touching standard records.
+4. [Sales order processing](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/sales-order-processing): use the typed operations of the `ballerinax/netsuite.sales` connector to create, fulfill and bill a sales order.
 
 ## Prerequisites
 

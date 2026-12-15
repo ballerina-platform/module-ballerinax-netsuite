@@ -1,0 +1,19 @@
+{
+  "display-name": "Oracle NetSuite Sales",
+  "keywords": [
+    "NetSuite",
+    "ERP",
+    "Sales"
+  ],
+  "description": "The `ballerinax/netsuite.sales` connector provides typed operations for the Sales records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: customers, contacts, opportunities, estimates, sales orders, fulfillments, invoices, payments, refunds and returns.",
+  "key-features": [
+    "232 typed operations for 34 record types",
+    "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
+    "Transform operations for the records that NetSuite can create from another record",
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+  ],
+  "record-types": "`Customer`, `Contact`, `Opportunity`, `Estimate`, `SalesOrder`, `ItemFulfillment`, `FulfillmentRequest`, `Invoice`, `CashSale`, `CashRefund`, `CustomerPayment`, `CustomerDeposit`, `DepositApplication`, `CustomerRefund`, `CreditMemo`, `ReturnAuthorization`, `CustomerCategory`, `CustomerStatus`, `CustomerMessage`, `CustomerSubsidiaryRelationship`, `CustomerHealthOverview`, `CustomerHealthScore`, `ContactCategory`, `ContactRole`, `Partner`, `PartnerCategory`, `Competitor`, `LeadSource`, `SalesRole`, `WinLossReason`, `PromotionCode`, `CouponCode`, `SalesPriceRule`, `SalesPriceRuleEntry`",
+  "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.sales;",
+  "client-init": "final sales:Client salesClient = check new ({",
+  "api-invocation": "    netsuite:RecordCollection page = check salesClient->listCustomers('limit = 10);\n    foreach map<json> item in page.items {\n        sales:Customer customer = check salesClient->getCustomer((check item.id).toString());\n    }"
+}

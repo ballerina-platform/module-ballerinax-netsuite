@@ -28,6 +28,16 @@ subprojects {
 
 task build {
     dependsOn(':netsuite-ballerina:netsuite:build')
+    dependsOn(':netsuite-ballerina:sales:build')
+    dependsOn(':netsuite-ballerina:crm:build')
+    dependsOn(':netsuite-ballerina:purchasing:build')
+    dependsOn(':netsuite-ballerina:inventory:build')
+    dependsOn(':netsuite-ballerina:manufacturing:build')
+    dependsOn(':netsuite-ballerina:finance:build')
+    dependsOn(':netsuite-ballerina:billing:build')
+    dependsOn(':netsuite-ballerina:hr:build')
+    dependsOn(':netsuite-ballerina:projects:build')
+    dependsOn(':netsuite-ballerina:company:build')
 }
 
 publishToMavenLocal.dependsOn build

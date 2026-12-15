@@ -1,0 +1,19 @@
+{
+  "display-name": "Oracle NetSuite Finance",
+  "keywords": [
+    "NetSuite",
+    "ERP",
+    "Finance"
+  ],
+  "description": "The `ballerinax/netsuite.finance` connector provides typed operations for the Finance records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: accounts, journals, banking, budgets, currencies, taxes, payment instruments and revenue recognition.",
+  "key-features": [
+    "284 typed operations for 52 record types",
+    "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
+    "Transform operations for the records that NetSuite can create from another record",
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+  ],
+  "record-types": "`Account`, `AccountingBook`, `AccountingPeriod`, `JournalEntry`, `AdvIntercompanyJournalEntry`, `IntercompanyJournalEntry`, `StatisticalJournalEntry`, `PeriodEndJournal`, `TaxAdjustmentJournalEntry`, `AnalyticalImpact`, `ImpactSubcategory`, `BankingStatement`, `BankingTransaction`, `BankRecSuggestion`, `TransactionMatch`, `BudgetCategory`, `BudgetExchangeRate`, `Budgetimport`, `ConsolidatedExchangeRate`, `Currency`, `CurrencyRate`, `Check`, `CreditCardCharge`, `CreditCardRefund`, `Deposit`, `ExpenseCategory`, `FairValueFormula`, `FairValuePrice`, `GLNumberingSequence`, `GlobalAccountMapping`, `ItemAccountMapping`, `Nexus`, `SalesTaxItem`, `TaxAcct`, `TaxGroup`, `TaxLiabilityPayment`, `TaxSchedule`, `TaxType`, `Term`, `PaymentMethod`, `PaymentAdjustment`, `PaymentCard`, `PaymentCardToken`, `PaymentTokenType`, `GeneralToken`, `AutomatedClearingHouse`, `DigitalWalletConfiguration`, `RevRecFieldMapping`, `RevRecSchedule`, `RevRecTemplate`, `OtherName`, `OtherNameCategory`",
+  "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.finance;",
+  "client-init": "final finance:Client financeClient = check new ({",
+  "api-invocation": "    netsuite:RecordCollection page = check financeClient->listAccounts('limit = 10);\n    foreach map<json> item in page.items {\n        finance:Account account = check financeClient->getAccount((check item.id).toString());\n    }"
+}

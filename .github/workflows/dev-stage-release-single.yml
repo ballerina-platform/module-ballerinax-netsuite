@@ -16,6 +16,16 @@ on:
         required: true
         options:
           - netsuite
+          - sales
+          - crm
+          - purchasing
+          - inventory
+          - manufacturing
+          - finance
+          - billing
+          - hr
+          - projects
+          - company
 
 jobs:
   call_workflow:

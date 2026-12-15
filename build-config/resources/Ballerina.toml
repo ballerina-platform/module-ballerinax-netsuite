@@ -11,3 +11,4 @@ repository = "https://github.com/ballerina-platform/module-ballerinax-netsuite"
 
 [build-options]
 observabilityIncluded = true
+@dependencies@

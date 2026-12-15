@@ -1,0 +1,19 @@
+{
+  "display-name": "Oracle NetSuite Purchasing",
+  "keywords": [
+    "NetSuite",
+    "ERP",
+    "Purchasing"
+  ],
+  "description": "The `ballerinax/netsuite.purchasing` connector provides typed operations for the Purchasing records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: vendors, purchase orders, receipts, vendor bills, payments, credits and returns.",
+  "key-features": [
+    "110 typed operations for 16 record types",
+    "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
+    "Transform operations for the records that NetSuite can create from another record",
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+  ],
+  "record-types": "`Vendor`, `VendorCategory`, `VendorSubsidiaryRelationship`, `PurchaseRequisition`, `PurchaseContract`, `BlanketPurchaseOrder`, `PurchaseOrder`, `InboundShipment`, `ItemReceipt`, `VendorBill`, `VendorPayment`, `VendorPrepayment`, `VendorPrepaymentApplication`, `VendorCredit`, `VendorReturnAuthorization`, `PaymentRun`",
+  "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.purchasing;",
+  "client-init": "final purchasing:Client purchasingClient = check new ({",
+  "api-invocation": "    netsuite:RecordCollection page = check purchasingClient->listVendors('limit = 10);\n    foreach map<json> item in page.items {\n        purchasing:Vendor vendor = check purchasingClient->getVendor((check item.id).toString());\n    }"
+}

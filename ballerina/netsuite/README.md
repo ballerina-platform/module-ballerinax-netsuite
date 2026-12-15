@@ -184,6 +184,10 @@ Payloads are open records, so you can pass a record or a map. Results are JSON o
 
 Use `getRecordMetadata` to get the full schema of a record type in your account.
 
+## Typed connectors
+
+For typed, named operations such as `createSalesOrder` and `getVendor`, use the connectors of the business areas, which are built on this one: `ballerinax/netsuite.sales`, `netsuite.crm`, `netsuite.purchasing`, `netsuite.inventory`, `netsuite.manufacturing`, `netsuite.finance`, `netsuite.billing`, `netsuite.hr`, `netsuite.projects` and `netsuite.company`.
+
 ## Operations
 
 The `ballerinax/netsuite` package has these operations.
@@ -216,3 +220,4 @@ The `netsuite` connector provides practical examples that illustrate its usage i
 1. [Customer management](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/customer-management): upsert a customer by external ID, read it back as a record and query customers with SuiteQL.
 2. [Order to invoice](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/order-to-invoice): create a sales order, transform it into an invoice and update customers in a batch job.
 3. [Custom record operations](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/custom-record-operations): create, update, upsert, batch create and delete records of a custom record type, without touching standard records.
+4. [Sales order processing](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/sales-order-processing): use the typed operations of the `ballerinax/netsuite.sales` connector to create, fulfill and bill a sales order.
