@@ -24,6 +24,8 @@ public isolated client class Client {
     private final http:Client restClient;
     private final http:Client restletClient;
     private final string serviceUrl;
+    private final string accountServiceUrl;
+    private final string accountRestletUrl;
     private final string restletUrl;
     private final string realm;
     private final OAuth2TokenProvider? tokenProvider;
@@ -42,8 +44,12 @@ public isolated client class Client {
         }
         string? serviceUrl = config?.serviceUrl;
         string? restletUrl = config?.restletUrl;
-        self.serviceUrl = trimBaseUrl(serviceUrl ?: string `https://${host}.suitetalk.api.netsuite.com`);
-        self.restletUrl = trimBaseUrl(restletUrl ?: string `https://${host}.restlets.api.netsuite.com`);
+        // NetSuite checks the audience of the client assertion and the URL of a token-based signature against
+        // its own URLs, also when the requests are sent through a proxy or gateway
+        self.accountServiceUrl = string `https://${host}.suitetalk.api.netsuite.com`;
+        self.accountRestletUrl = string `https://${host}.restlets.api.netsuite.com`;
+        self.serviceUrl = trimBaseUrl(serviceUrl ?: self.accountServiceUrl);
+        self.restletUrl = trimBaseUrl(restletUrl ?: self.accountRestletUrl);
         self.realm = accountRealm(config.accountId);
 
         http:ClientConfiguration httpConfig = {
@@ -80,7 +86,7 @@ public isolated client class Client {
             }
             // Fail at start-up, not on the first request, when the private key is unreadable
             _ = check decodePrivateKey(auth.privateKey);
-            self.tokenProvider = new (restClient, auth.cloneReadOnly(), self.serviceUrl);
+            self.tokenProvider = new (restClient, auth.cloneReadOnly(), self.accountServiceUrl);
             self.tbaConfig = ();
         } else {
             self.tokenProvider = ();
@@ -525,14 +531,14 @@ public isolated client class Client {
     isolated function send(string method, string path, QueryParam[] params = [], map<string> headers = {},
             json payload = (), string contentType = MEDIA_JSON, boolean restlet = false)
             returns http:Response|Error {
-        string baseUrl = restlet ? self.restletUrl : self.serviceUrl;
+        string signedBaseUrl = restlet ? self.accountRestletUrl : self.accountServiceUrl;
         http:Client httpClient = restlet ? self.restletClient : self.restClient;
         string queryString = check buildQueryString(params);
         string target = queryString == "" ? path : string `${path}?${queryString}`;
         OAuth2TokenProvider? tokenProvider = self.tokenProvider;
         (TokenBasedAuthConfig & readonly)? tbaConfig = self.tbaConfig;
         string? rejectedToken = ();
-        foreach int attempt in 0 ... 1 {
+        while true {
             http:Request request = new;
             foreach [string, string] [name, value] in headers.entries() {
                 request.setHeader(name, value);
@@ -548,13 +554,15 @@ public isolated client class Client {
                 request.setHeader(http:AUTH_HEADER, string `Bearer ${token ?: ""}`);
             } else if tbaConfig is TokenBasedAuthConfig {
                 request.setHeader(http:AUTH_HEADER, check buildTbaAuthorization(tbaConfig, self.realm, method,
-                    baseUrl + path, params, createNonce(), time:utcNow()[0].toString()));
+                    signedBaseUrl + path, params, createNonce(), time:utcNow()[0].toString()));
             }
             http:Response|http:ClientError response = httpClient->execute(method, target, request);
             if response is http:ClientError {
                 return error Error(string `Failed to call NetSuite: ${response.message()}`, response);
             }
-            if response.statusCode == http:STATUS_UNAUTHORIZED && token is string && attempt == 0 {
+            // Get a new token and send the request once more only when NetSuite reports that the token is
+            // invalid or expired. Other refusals, such as a missing permission, would fail again
+            if token is string && rejectedToken is () && isInvalidTokenResponse(response) {
                 rejectedToken = token;
                 continue;
             }
@@ -563,7 +571,6 @@ public isolated client class Client {
             }
             return response;
         }
-        return error Error("Failed to call NetSuite");
     }
 }
 

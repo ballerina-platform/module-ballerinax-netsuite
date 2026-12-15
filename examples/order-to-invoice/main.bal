@@ -83,8 +83,18 @@ public function main() returns error? {
 
     // Each record of the batch is a task of the job
     netsuite:AsyncJobTaskCollection tasks = check netsuiteClient->listAsyncJobTasks(batch.jobId);
+    string[] failedTasks = [];
     foreach netsuite:AsyncJobTask item in tasks.items {
         netsuite:AsyncJobTask task = check netsuiteClient->getAsyncJobTask(batch.jobId, item.id);
         io:println(string `Task ${task.id}: ${task.progress}`);
+        if task.progress != "succeeded" {
+            failedTasks.push(task.id);
+        }
+    }
+    if !job.completed {
+        return error(string `Batch job ${job.id} did not complete in time`);
+    }
+    if failedTasks.length() > 0 {
+        return error(string `Tasks of batch job ${job.id} did not succeed: ${string:'join(", ", ...failedTasks)}`);
     }
 }

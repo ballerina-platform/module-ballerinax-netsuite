@@ -1,9 +1,10 @@
-"""Generate the area modules (typed, named operations) of the NetSuite connector.
+"""Generates the client and the tests of each area connector (typed, named operations).
 
-Usage: python3 -I gen-area-module.py <sanitised-spec.json> <connector ballerina dir>
+Usage: python3 -I gen_area_clients.py <operations.json> <openapi.json> <output directory>
 
-The operations are derived from the paths of the sanitised specification, so an operation exists
-only if NetSuite offers it for the record type.
+docs/spec/operations.json lists the methods that NetSuite offers on each path of the REST record service,
+so an operation exists only if NetSuite offers it for the record type. docs/spec/openapi.json has the
+schemas of the record types. The output is the input of gen_area_packages.py.
 """
 import json, os, re, sys
 
@@ -366,16 +367,16 @@ public function main() returns error? {{
 
 Custom fields are not declared in the typed records. The records are open, so you set and read a custom field as a rest field, for example `{{"custbody_channel": "web"}}`.
 """
-    out = os.path.join(bal_dir, 'modules', area)
+    out = os.path.join(bal_dir, area)
     os.makedirs(os.path.join(out, 'tests'), exist_ok=True)
     open(os.path.join(out, 'client.bal'), 'w').write(client)
     open(os.path.join(out, 'tests', 'test.bal'), 'w').write(test)
-    open(os.path.join(out, 'README.md'), 'w').write(readme)
     return count
 
-def main(spec_path, bal_dir):
-    paths = json.load(open(spec_path))['paths']
-    schemas = json.load(open(os.path.join(bal_dir, '..', 'docs', 'spec', 'openapi.json')))['components']['schemas']
+def main(operations_path, spec_path, bal_dir):
+    # operations.json lists the methods that NetSuite offers on each path of the record service
+    paths = {path: dict.fromkeys(methods, {}) for path, methods in json.load(open(operations_path)).items()}
+    schemas = json.load(open(spec_path))['components']['schemas']
     all_records = sorted({p.split('/')[1] for p in paths})
     assigned = [r for a in AREAS for r in a[3].split()]
     if sorted(assigned) != all_records:
@@ -394,4 +395,4 @@ def main(spec_path, bal_dir):
     print('export = [' + ', '.join('"%s"' % m for m in ['netsuite'] + ['netsuite.' + a[0] for a in AREAS]) + ']')
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3])

@@ -500,6 +500,7 @@ public type EmployeeRolesElement record {
     string? wsOnly?;
 };
 
+# A value of an enumeration field.
 public type EnumValue record {
     # Internal identifier of the value. NetSuite returns a boolean for a field that holds a yes or no choice
     string|boolean? id?;
@@ -855,6 +856,7 @@ public type HcmJob record {
     string? title?;
 };
 
+# A hypermedia link.
 public type Link record {
     # Hypertext Reference
     string? href?;
@@ -1653,6 +1655,7 @@ public type PayrollItem record {
     RecordRef? vendor?;
 };
 
+# A reference to another record.
 public type RecordRef record {
     # External identifier
     string? externalId?;

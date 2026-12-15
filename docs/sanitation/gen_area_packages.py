@@ -45,7 +45,7 @@ def parse_types(path):
     lines = open(path).read().split('\n')
     blocks, i = {}, 0
     while i < len(lines):
-        m = re.match(r'public type (\w+) record \{', lines[i])
+        m = re.match(r'public type (\w+) record \{$', lines[i])
         if not m:
             i += 1
             continue

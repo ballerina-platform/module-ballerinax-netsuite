@@ -18,7 +18,16 @@
 
 description = 'Ballerina - Oracle NetSuite connectors - specification sanitation'
 
-// The scripts that prepare the OpenAPI specifications of the generated packages belong to this project.
-// The `netsuite` package is written by hand, so there is nothing to build yet.
+// The scripts that generate the packages of the business areas belong to this project. See
+// docs/spec/sanitations.md for the steps. The build checks that the scripts compile and that their inputs parse.
 task build {
+    doLast {
+        def scripts = fileTree(projectDir) { include '*.py' }.files.collect { it.absolutePath }
+        exec {
+            commandLine(['python3', '-m', 'py_compile'] + scripts)
+        }
+        ['openapi.json', 'operations.json'].each { name ->
+            new groovy.json.JsonSlurper().parse(new File("${project.rootDir}/docs/spec/${name}"))
+        }
+    }
 }

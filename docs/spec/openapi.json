@@ -5372,14 +5372,14 @@
           "commitmentEndDate": {
             "title": "Commitment End Date",
             "type": "string",
-            "description": "The date when the customer\u2019s order commitment ends. Used to calculate committed recurring revenue metrics.",
+            "description": "The date when the customer’s order commitment ends. Used to calculate committed recurring revenue metrics.",
             "format": "date",
             "nullable": true
           },
           "commitmentStartDate": {
             "title": "Commitment Start Date",
             "type": "string",
-            "description": "The date when the customer\u2019s order commitment begins. Used to calculate committed recurring revenue metrics.",
+            "description": "The date when the customer’s order commitment begins. Used to calculate committed recurring revenue metrics.",
             "format": "date",
             "nullable": true
           },
@@ -6965,7 +6965,7 @@
           "preferredStockLevel": {
             "title": "Preferred Stock Level",
             "type": "number",
-            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating \u2013 Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
+            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating – Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
             "format": "float",
             "nullable": true
           },
@@ -7110,7 +7110,7 @@
           "reorderPoint": {
             "title": "Build Point",
             "type": "number",
-            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating \u2013 Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
+            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating – Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
             "format": "float",
             "nullable": true
           },
@@ -7146,7 +7146,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "serialNumbers": {
@@ -10676,7 +10676,7 @@
           "endDate": {
             "title": "End Date",
             "type": "string",
-            "description": "End Date \u2013 Enter the last date to include orders in this schedule.",
+            "description": "End Date – Enter the last date to include orders in this schedule.",
             "format": "date",
             "nullable": true
           },
@@ -10810,7 +10810,7 @@
           "startDate": {
             "title": "Start Date",
             "type": "string",
-            "description": "Start Date \u2013 Enter the first date to include orders in this schedule.",
+            "description": "Start Date – Enter the first date to include orders in this schedule.",
             "format": "date",
             "nullable": true
           },
@@ -12293,7 +12293,7 @@
           "budgetType": {
             "title": "Global",
             "type": "boolean",
-            "description": "When the Multiple Budgets feature is enabled, budget category values are used on budget records to categorize types of budgets. In OneWorld accounts, budget category values are used to indicate whether budgeting is done at the local subsidiary level in local currency, or globally using the root subsidiary\u2019s currency. Each budget category is associated with a budget category type of local or global."
+            "description": "When the Multiple Budgets feature is enabled, budget category values are used on budget records to categorize types of budgets. In OneWorld accounts, budget category values are used to indicate whether budgeting is done at the local subsidiary level in local currency, or globally using the root subsidiary’s currency. Each budget category is associated with a budget category type of local or global."
           },
           "externalId": {
             "title": "External ID",
@@ -12550,7 +12550,7 @@
           "budgetType": {
             "title": "Global",
             "type": "boolean",
-            "description": "When the Multiple Budgets feature is enabled, budget category values are used on budget records to categorize types of budgets. In OneWorld accounts, budget category values are used to indicate whether budgeting is done at the local subsidiary level in local currency, or globally using the root subsidiary\u2019s currency. Each budget category is associated with a budget category type of local or global."
+            "description": "When the Multiple Budgets feature is enabled, budget category values are used on budget records to categorize types of budgets. In OneWorld accounts, budget category values are used to indicate whether budgeting is done at the local subsidiary level in local currency, or globally using the root subsidiary’s currency. Each budget category is associated with a budget category type of local or global."
           },
           "category": {
             "$ref": "#/components/schemas/BudgetCategory"
@@ -26403,7 +26403,7 @@
           "name": {
             "title": "Name",
             "type": "string",
-            "description": "Enter a unique name for the currency. Because many countries use the same name for their currencies, you should use a combined name that includes the country name or abbreviation as well as the name of the currency. For example, pesos are the currency in the Philippines, Uruguay, and Mexico. In the Name field, you might enter \u201cMexican peso.\u201d This name appears in the Currency field on records and transactions.",
+            "description": "Enter a unique name for the currency. Because many countries use the same name for their currencies, you should use a combined name that includes the country name or abbreviation as well as the name of the currency. For example, pesos are the currency in the Philippines, Uruguay, and Mexico. In the Name field, you might enter “Mexican peso.” This name appears in the Currency field on records and transactions.",
             "nullable": true
           },
           "overrideCurrencyFormat": {
@@ -26785,7 +26785,7 @@
           "emailTransactions": {
             "title": "Email Transactions",
             "type": "boolean",
-            "description": "Set a preferred transaction delivery method for this customer. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the customer on a transaction, their preferred delivery method is marked by default. * Email \u2013 Check this box to check the To Be Emailed box by default on transactions when this customer is selected. * Print \u2013 Check this box to check the To Be Printed box by default on transactions when this customer is selected. * Fax \u2013 Check this box to check the To Be Faxed box by default on transactions when this customer is selected. Once you enter these settings on the customer record, these boxes are checked by default for transactions created from the customer record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new customer records at Setup > Company > Preferences > Printing, Fax,& Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Customers Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Updates > Mass Updates > General and click Customer."
+            "description": "Set a preferred transaction delivery method for this customer. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the customer on a transaction, their preferred delivery method is marked by default. * Email – Check this box to check the To Be Emailed box by default on transactions when this customer is selected. * Print – Check this box to check the To Be Printed box by default on transactions when this customer is selected. * Fax – Check this box to check the To Be Faxed box by default on transactions when this customer is selected. Once you enter these settings on the customer record, these boxes are checked by default for transactions created from the customer record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new customer records at Setup > Company > Preferences > Printing, Fax,& Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Customers Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Updates > Mass Updates > General and click Customer."
           },
           "endDate": {
             "title": "End Date",
@@ -26825,7 +26825,7 @@
           "faxTransactions": {
             "title": "Fax Transactions",
             "type": "boolean",
-            "description": "Set a preferred transaction delivery method for this customer. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the customer on a transaction, their preferred delivery method is marked by default. * Email \u2013 Check this box to check the To Be Emailed box by default on transactions when this customer is selected. * Print \u2013 Check this box to check the To Be Printed box by default on transactions when this customer is selected. * Fax \u2013 Check this box to check the To Be Faxed box by default on transactions when this customer is selected. Once you enter these settings on the customer record, these boxes are checked by default for transactions created from the customer record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new customer records at Setup > Company > Preferences > Printing, Fax,& Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Customers Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Updates > Mass Updates > General and click Customer."
+            "description": "Set a preferred transaction delivery method for this customer. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the customer on a transaction, their preferred delivery method is marked by default. * Email – Check this box to check the To Be Emailed box by default on transactions when this customer is selected. * Print – Check this box to check the To Be Printed box by default on transactions when this customer is selected. * Fax – Check this box to check the To Be Faxed box by default on transactions when this customer is selected. Once you enter these settings on the customer record, these boxes are checked by default for transactions created from the customer record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new customer records at Setup > Company > Preferences > Printing, Fax,& Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Customers Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Updates > Mass Updates > General and click Customer."
           },
           "firstName": {
             "title": "First Name",
@@ -27019,7 +27019,7 @@
           "printTransactions": {
             "title": "Print Transactions",
             "type": "boolean",
-            "description": "Set a preferred transaction delivery method for this customer. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the customer on a transaction, their preferred delivery method is marked by default. * Email \u2013 Check this box to check the To Be Emailed box by default on transactions when this customer is selected. * Print \u2013 Check this box to check the To Be Printed box by default on transactions when this customer is selected. * Fax \u2013 Check this box to check the To Be Faxed box by default on transactions when this customer is selected. Once you enter these settings on the customer record, these boxes are checked by default for transactions created from the customer record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new customer records at Setup > Company > Preferences > Printing, Fax,& Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Customers Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Updates > Mass Updates > General and click Customer."
+            "description": "Set a preferred transaction delivery method for this customer. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the customer on a transaction, their preferred delivery method is marked by default. * Email – Check this box to check the To Be Emailed box by default on transactions when this customer is selected. * Print – Check this box to check the To Be Printed box by default on transactions when this customer is selected. * Fax – Check this box to check the To Be Faxed box by default on transactions when this customer is selected. Once you enter these settings on the customer record, these boxes are checked by default for transactions created from the customer record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new customer records at Setup > Company > Preferences > Printing, Fax,& Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Customers Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Updates > Mass Updates > General and click Customer."
           },
           "receivablesAccount": {
             "$ref": "#/components/schemas/RecordRef"
@@ -27114,7 +27114,7 @@
           "thirdPartyAcct": {
             "title": "3rd Party Billing Account Number",
             "type": "string",
-            "description": "Enter this customer\u2019s FedEx\u00ae or UPS\u00ae account number in the 3rd Party Billing Account Number field. This account number is used if you select Consignee Billing on item fulfillments using UPS or select Bill Recipient on item fulfillments using FedEx.",
+            "description": "Enter this customer’s FedEx® or UPS® account number in the 3rd Party Billing Account Number field. This account number is used if you select Consignee Billing on item fulfillments using UPS or select Bill Recipient on item fulfillments using FedEx.",
             "nullable": true
           },
           "thirdPartyCarrier": {
@@ -27126,7 +27126,7 @@
           "thirdPartyZipCode": {
             "title": "3rd Party Billing Zip",
             "type": "string",
-            "description": "Enter the zip code associated with the customer\u2019s UPS or FedEx account number.",
+            "description": "Enter the zip code associated with the customer’s UPS or FedEx account number.",
             "nullable": true
           },
           "title": {
@@ -33216,7 +33216,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "showDefaultDonationAmount": {
@@ -33799,7 +33799,7 @@
           "recordType": {
             "title": "Record Type",
             "type": "string",
-            "description": "Entity \u2013 records relating to people or organizations such as company, contact, vendor, and employee records. e.g. most valuable customer emails, request for information replies, event invitations. Transaction - records containing or referring to financial exchanges between your business, customers, vendors etc. e.g. customer refund email, rebate information. Custom Record - any record type that you've created specifically for your business. e.g. warranty claims, new product feature updates. Case - records relating to Customer Service cases. e.g. requests for further information.",
+            "description": "Entity – records relating to people or organizations such as company, contact, vendor, and employee records. e.g. most valuable customer emails, request for information replies, event invitations. Transaction - records containing or referring to financial exchanges between your business, customers, vendors etc. e.g. customer refund email, rebate information. Custom Record - any record type that you've created specifically for your business. e.g. warranty claims, new product feature updates. Case - records relating to Customer Service cases. e.g. requests for further information.",
             "nullable": true
           },
           "refName": {
@@ -35974,7 +35974,7 @@
           "title": {
             "title": "Title",
             "type": "string",
-            "description": "Enter a title for this estimate. The estimate title text appears on lists, shows in search and reporting results, and shows on the Estimates subtab of records it is associated with. When an estimate is converted from an opportunity, the title from the opportunity defaults into the title field on the estimate. If there is already an estimate against the opportunity, then the second estimate has a number following the title. For example, if the first estimate title is \u201cProject Estimate\u201d, then the second estimate title is \u201cProject Estimate1\u201d. For each subsequent estimate created against that opportunity, the number in the title increases by 1 to help distinguish between multiple estimates associated to a single opportunity. The estimate title field is also available for customization, direct list editing, and mass updates.",
+            "description": "Enter a title for this estimate. The estimate title text appears on lists, shows in search and reporting results, and shows on the Estimates subtab of records it is associated with. When an estimate is converted from an opportunity, the title from the opportunity defaults into the title field on the estimate. If there is already an estimate against the opportunity, then the second estimate has a number following the title. For example, if the first estimate title is “Project Estimate”, then the second estimate title is “Project Estimate1”. For each subsequent estimate created against that opportunity, the number in the title increases by 1 to help distinguish between multiple estimates associated to a single opportunity. The estimate title field is also available for customization, direct list editing, and mass updates.",
             "nullable": true
           },
           "toBeEmailed": {
@@ -39074,7 +39074,7 @@
           },
           "tokenExpirationDate": {
             "title": "Token Expiration Date",
-            "type": "object",
+            "type": "string",
             "nullable": true,
             "description": "Token Expiration Date"
           },
@@ -39167,7 +39167,7 @@
           "expirationDate": {
             "title": "Expiration Date",
             "type": "string",
-            "description": "The expiration date is based on the Days Before Expiration field on the gift certificate\u2019s item record. If necessary, enter the date the gift certificate expires. Any balance remaining on the gift certificate after the expiration date cannot be applied against purchases.",
+            "description": "The expiration date is based on the Days Before Expiration field on the gift certificate’s item record. If necessary, enter the date the gift certificate expires. Any balance remaining on the gift certificate after the expiration date cannot be applied against purchases.",
             "format": "date",
             "nullable": true
           },
@@ -39484,7 +39484,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "showDefaultDonationAmount": {
@@ -43880,7 +43880,7 @@
           "preferredStockLevel": {
             "title": "Preferred Stock Level",
             "type": "number",
-            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating \u2013 Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
+            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating – Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
             "format": "float",
             "nullable": true
           },
@@ -44033,7 +44033,7 @@
           "reorderPoint": {
             "title": "Reorder Point",
             "type": "number",
-            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating \u2013 Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
+            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating – Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
             "format": "float",
             "nullable": true
           },
@@ -44072,7 +44072,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "serialNumbers": {
@@ -49442,7 +49442,7 @@
             "description": "Shipping Address"
           },
           "signatureHomeDeliveryFedex": {
-            "title": "FedEx Home Delivery\u00ae",
+            "title": "FedEx Home Delivery®",
             "type": "boolean",
             "description": "Check this box if this order should be shipped using FedEx's Signature Home Delivery service for residential addresses. Signatures are required for packages delivered using this service."
           },
@@ -54563,7 +54563,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "shoppingDotComCategory": {
@@ -56356,7 +56356,7 @@
           "preferredStockLevel": {
             "title": "Preferred Stock Level",
             "type": "number",
-            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating \u2013 Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
+            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating – Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
             "format": "float",
             "nullable": true
           },
@@ -56501,7 +56501,7 @@
           "reorderPoint": {
             "title": "Build Point",
             "type": "number",
-            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating \u2013 Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
+            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating – Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
             "format": "float",
             "nullable": true
           },
@@ -56537,7 +56537,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "serialNumbers": {
@@ -57643,7 +57643,7 @@
           "preferredStockLevel": {
             "title": "Preferred Stock Level",
             "type": "number",
-            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating \u2013 Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
+            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating – Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
             "format": "float",
             "nullable": true
           },
@@ -57796,7 +57796,7 @@
           "reorderPoint": {
             "title": "Reorder Point",
             "type": "number",
-            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating \u2013 Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
+            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating – Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
             "format": "float",
             "nullable": true
           },
@@ -57835,7 +57835,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "serialNumbers": {
@@ -61603,7 +61603,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "shoppingDotComCategory": {
@@ -62711,7 +62711,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "shoppingDotComCategory": {
@@ -70068,7 +70068,7 @@
           },
           "expirationDate": {
             "title": "Expiration Date",
-            "type": "object",
+            "type": "string",
             "nullable": true,
             "description": "Expiration Date"
           },
@@ -70176,7 +70176,7 @@
           },
           "validFromDate": {
             "title": "Valid From / Start Date (MM/YYYY)",
-            "type": "object",
+            "type": "string",
             "nullable": true,
             "description": "Valid From / Start Date (MM/YYYY)"
           },
@@ -70245,7 +70245,7 @@
           },
           "cardExpirationDate": {
             "title": "Expiration Date",
-            "type": "object",
+            "type": "string",
             "nullable": true,
             "description": "Expiration Date"
           },
@@ -70356,7 +70356,7 @@
           },
           "tokenExpirationDate": {
             "title": "Token Expiration Date",
-            "type": "object",
+            "type": "string",
             "nullable": true,
             "description": "Token Expiration Date"
           },
@@ -72316,7 +72316,7 @@
           "updateExistingPrices": {
             "title": "Update Prices for Items Using This Price Level",
             "type": "boolean",
-            "description": "Check this box to update all item prices for this price level using the current Base Price and the entered markup or discount. Note: If an item\u2019s Base Price is not set, its price for this price level will be cleared (left blank)."
+            "description": "Check this box to update all item prices for this price level using the current Base Price and the entered markup or discount. Note: If an item’s Base Price is not set, its price for this price level will be cleared (left blank)."
           }
         }
       },
@@ -73195,7 +73195,7 @@
           "codePattern": {
             "title": "Code Pattern",
             "type": "string",
-            "description": "You enter code patterns using the following components in any order you choose: * [A.#] \u2013 This adds a number of random letters in the code. * [N.#] \u2013 This adds a number of random numbers in the code. * [AN.#] \u2013 This adds a number of random alphanumeric characters to the code. * Hard-coded alphanumeric characters. Do not enclose these in square brackets. * Dashes (-) Note: The following letters and numbers cannot be used in coupon codes: 1, 0, I, L, O. For example, the code ABC-[AN.3]-[A.3]-[N.3] would generate codes like: * ABC-J3N-FLN-647 * ABC-45F-KPM-958 * ABC-5MP-PQA-874 When creating your code pattern, make sure that the pattern you give has enough variables to provide the number of unique codes you need for your promotion.",
+            "description": "You enter code patterns using the following components in any order you choose: * [A.#] – This adds a number of random letters in the code. * [N.#] – This adds a number of random numbers in the code. * [AN.#] – This adds a number of random alphanumeric characters to the code. * Hard-coded alphanumeric characters. Do not enclose these in square brackets. * Dashes (-) Note: The following letters and numbers cannot be used in coupon codes: 1, 0, I, L, O. For example, the code ABC-[AN.3]-[A.3]-[N.3] would generate codes like: * ABC-J3N-FLN-647 * ABC-45F-KPM-958 * ABC-5MP-PQA-874 When creating your code pattern, make sure that the pattern you give has enough variables to provide the number of unique codes you need for your promotion.",
             "nullable": true
           },
           "combinationType": {
@@ -82960,7 +82960,7 @@
           "preferredStockLevel": {
             "title": "Preferred Stock Level",
             "type": "number",
-            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating \u2013 Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
+            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating – Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
             "format": "float",
             "nullable": true
           },
@@ -83105,7 +83105,7 @@
           "reorderPoint": {
             "title": "Build Point",
             "type": "number",
-            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating \u2013 Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
+            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating – Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
             "format": "float",
             "nullable": true
           },
@@ -83141,7 +83141,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "serialNumbers": {
@@ -84247,7 +84247,7 @@
           "preferredStockLevel": {
             "title": "Preferred Stock Level",
             "type": "number",
-            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating \u2013 Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
+            "description": "The preferred stock level is the optimum quantity to maintain in stock of an item. The quantity you enter here is used to determine your replenishment needs on the Order Items page. It is the quantity you want to have in stock after an order is placed. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the preferred stock level based on demand for the item. The preferred stock level is calculated as: (daily demand * number of days supply preferred). If no preferred stock level is identified, then the default preferred stock level is used from the Set Up Inventory Management page. * Manually Calculating – Clear the Auto-Calculate box to manually enter the preferred stock quantity. The preferred stock level you set is used to calculate the quantity of items to be ordered on the Order Items page.",
             "format": "float",
             "nullable": true
           },
@@ -84400,7 +84400,7 @@
           "reorderPoint": {
             "title": "Reorder Point",
             "type": "number",
-            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating \u2013 Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating \u2013 Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
+            "description": "The Reorder Point is the quantity level at which you need to reorder or build more of this item. * Auto-Calculating – Check the Auto-Calculate box if you want NetSuite to calculate the reorder point based on demand for the item over time. The reorder point depends on the safety stock definition and is calculated as follows: o Without safety stock defined: Reorder point = (average lead time days * demand) o With safety stock defined in days: Reorder point = [(average lead time days + safety stock days) * demand] o With safety stock quantity defined: Reorder point = [(average lead time days * demand) + safety stock quantity) * Manually Calculating – Clear the Auto-Calculate box if you want to manually enter the point at which to reorder or build more of this item. If you go to Home > User Preferences and place a check mark in the Inventory Level Warnings box, you are reminded when you have reached the reorder point.",
             "format": "float",
             "nullable": true
           },
@@ -84439,7 +84439,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "serialNumbers": {
@@ -86179,7 +86179,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "showDefaultDonationAmount": {
@@ -87290,7 +87290,7 @@
           "searchKeywords": {
             "title": "Search Keywords",
             "type": "string",
-            "description": "Enter alternative search keywords that customers might use to find this item using your Web store\u2019s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
+            "description": "Enter alternative search keywords that customers might use to find this item using your Web store’s internal search. These can include synonyms, acronyms, alternate languages or misspellings. These keywords are seen as equally important as the item name when searches are conducted.",
             "nullable": true
           },
           "showDefaultDonationAmount": {
@@ -87905,7 +87905,7 @@
             "nullable": true
           },
           "fedexOneRate": {
-            "title": "FedEx One Rate\u00ae",
+            "title": "FedEx One Rate®",
             "type": "boolean",
             "description": "Check this box if the package qualifies. FedEx One Rate is flat-rate shipping that doesn't require you to weigh or measure shipments under 50 lbs."
           },
@@ -90935,7 +90935,7 @@
           "federalIdNumber": {
             "title": "Employer Identification Number (EIN)",
             "type": "string",
-            "description": "Enter the appropriate tax identification number for this subsidiary: * United States \u0096 Employer Identification Number (EIN) or Federal Identification Number (FIN) * Australia \u0096 Australian Business Number * United Kingdom \u0096 VAT Registration Number * All other locations \u0096 VAT Registration Number This number is required for all businesses with employees or acting as corporations or partnerships for tax purposes. If you think you need a tax identification number or do not know what your number is, contact the tax agency with jurisdiction over this subsidiary.",
+            "description": "Enter the appropriate tax identification number for this subsidiary: * United States  Employer Identification Number (EIN) or Federal Identification Number (FIN) * Australia  Australian Business Number * United Kingdom  VAT Registration Number * All other locations  VAT Registration Number This number is required for all businesses with employees or acting as corporations or partnerships for tax purposes. If you think you need a tax identification number or do not know what your number is, contact the tax agency with jurisdiction over this subsidiary.",
             "nullable": true
           },
           "fiscalCalendar": {
@@ -97130,7 +97130,7 @@
           "creditLimit": {
             "title": "Credit Limit",
             "type": "number",
-            "description": "Enter an optional credit limit for your purchases from this vendor. If you have a NetSuite OneWorld account, enter the global credit limit for this vendor and any assigned subsidiary. This value can exceed the sum of the vendor and subsidiary credit limits. This credit limit sets a maximum currency amount that should be spent using credit without making a payment. The value displays in the vendor\u2019s primary currency. The default is no value, or no credit limit. You can place the vendor on hold by entering 0 (zero.) Any new purchase order or vendor bill transaction displays a warning message. You cannot enter a negative value. NetSuite validates the transaction amounts on purchase orders and vendor bills against the global credit limit specified in the Credit Limit field. NetSuite does not include individual subsidiary credit limits in the global credit limit validation.",
+            "description": "Enter an optional credit limit for your purchases from this vendor. If you have a NetSuite OneWorld account, enter the global credit limit for this vendor and any assigned subsidiary. This value can exceed the sum of the vendor and subsidiary credit limits. This credit limit sets a maximum currency amount that should be spent using credit without making a payment. The value displays in the vendor’s primary currency. The default is no value, or no credit limit. You can place the vendor on hold by entering 0 (zero.) Any new purchase order or vendor bill transaction displays a warning message. You cannot enter a negative value. NetSuite validates the transaction amounts on purchase orders and vendor bills against the global credit limit specified in the Credit Limit field. NetSuite does not include individual subsidiary credit limits in the global credit limit validation.",
             "format": "double",
             "nullable": true
           },
@@ -97180,7 +97180,7 @@
           "emailTransactions": {
             "title": "Email Transactions",
             "type": "boolean",
-            "description": "Set a preferred transaction delivery method for this vendor. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the vendor on a transaction, their preferred delivery method is marked by default. * Email \u2013 Check this box to check the To Be Emailed box by default on transactions when this vendor is selected. * Print \u2013 Check this box to check the To Be Printed box by default on transactions when this vendor is selected. * Fax \u2013 Check this box to check the To Be Faxed box by default on transactions when this vendor is selected. Once you enter these settings on the vendor record, these boxes are checked by default for transactions created from the vendor record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new vendor records at Setup > Company > Printing, Fax and Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Vendors Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Update > Mass Updates > General and click Vendor."
+            "description": "Set a preferred transaction delivery method for this vendor. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the vendor on a transaction, their preferred delivery method is marked by default. * Email – Check this box to check the To Be Emailed box by default on transactions when this vendor is selected. * Print – Check this box to check the To Be Printed box by default on transactions when this vendor is selected. * Fax – Check this box to check the To Be Faxed box by default on transactions when this vendor is selected. Once you enter these settings on the vendor record, these boxes are checked by default for transactions created from the vendor record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new vendor records at Setup > Company > Printing, Fax and Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Vendors Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Update > Mass Updates > General and click Vendor."
           },
           "entityId": {
             "title": "Entity ID",
@@ -97206,7 +97206,7 @@
           "faxTransactions": {
             "title": "Fax Transactions",
             "type": "boolean",
-            "description": "Set a preferred transaction delivery method for this vendor. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the vendor on a transaction, their preferred delivery method is marked by default. * Email \u2013 Check this box to check the To Be Emailed box by default on transactions when this vendor is selected. * Print \u2013 Check this box to check the To Be Printed box by default on transactions when this vendor is selected. * Fax \u2013 Check this box to check the To Be Faxed box by default on transactions when this vendor is selected. Once you enter these settings on the vendor record, these boxes are checked by default for transactions created from the vendor record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new vendor records at Setup > Company > Printing, Fax and Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Vendors Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Update > Mass Updates > General and click Vendor."
+            "description": "Set a preferred transaction delivery method for this vendor. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the vendor on a transaction, their preferred delivery method is marked by default. * Email – Check this box to check the To Be Emailed box by default on transactions when this vendor is selected. * Print – Check this box to check the To Be Printed box by default on transactions when this vendor is selected. * Fax – Check this box to check the To Be Faxed box by default on transactions when this vendor is selected. Once you enter these settings on the vendor record, these boxes are checked by default for transactions created from the vendor record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new vendor records at Setup > Company > Printing, Fax and Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Vendors Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Update > Mass Updates > General and click Vendor."
           },
           "firstName": {
             "title": "First Name",
@@ -97363,7 +97363,7 @@
           "printTransactions": {
             "title": "Print Transactions",
             "type": "boolean",
-            "description": "Set a preferred transaction delivery method for this vendor. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the vendor on a transaction, their preferred delivery method is marked by default. * Email \u2013 Check this box to check the To Be Emailed box by default on transactions when this vendor is selected. * Print \u2013 Check this box to check the To Be Printed box by default on transactions when this vendor is selected. * Fax \u2013 Check this box to check the To Be Faxed box by default on transactions when this vendor is selected. Once you enter these settings on the vendor record, these boxes are checked by default for transactions created from the vendor record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new vendor records at Setup > Company > Printing, Fax and Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Vendors Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Update > Mass Updates > General and click Vendor."
+            "description": "Set a preferred transaction delivery method for this vendor. Choose to send transactions by regular mail, by email, by fax, or by a combination of the three. Then, when you select the vendor on a transaction, their preferred delivery method is marked by default. * Email – Check this box to check the To Be Emailed box by default on transactions when this vendor is selected. * Print – Check this box to check the To Be Printed box by default on transactions when this vendor is selected. * Fax – Check this box to check the To Be Faxed box by default on transactions when this vendor is selected. Once you enter these settings on the vendor record, these boxes are checked by default for transactions created from the vendor record or for transactions that are copied or converted. Note: These settings override any customized settings on transaction forms you use. There are also preferences to set default values for new vendor records at Setup > Company > Printing, Fax and Email Preferences. On the Print subtab, Fax subtab, or Email subtab, check Vendors Default to [Print/Fax/Email] Transactions. You can also set these fields using the Mass Update function. Go to Lists > Mass Update > Mass Updates > General and click Vendor."
           },
           "purchaseOrderAmount": {
             "title": "Vendor Bill - Purchase Order Amount Tolerance",
@@ -97726,7 +97726,7 @@
           "availableVendorCredit": {
             "title": "Available Vendor Credit",
             "type": "number",
-            "description": "The Available Vendor Credit field displays the remaining credit available to this vendor before a payment is received. It is converted from vendor\u2019s primary currency into the transaction currency. The field value is available only in edit mode. This field is visible after you customize the vendor bill. To display this field, enable accounts payable preferences: 1. Go to Setup >Accounting > Preferences > Accounting Preferences. 2. In the Accounts Payable section, check the Vendor Credit Limit Warnings and Vendor Credit Limit Includes Orders boxes. 3. Click Save. 4. In the vendor bill Customize menu, click Customize Form. 5. In the Screen Fields subtab, beside Available Vendor Credit, check the Show box. 6. Click Save. If the transaction exceeds the vendor\u2019s credit limit, a warning message appears displaying the exceeded credit amount. The message does not prevent you from saving the transaction.",
+            "description": "The Available Vendor Credit field displays the remaining credit available to this vendor before a payment is received. It is converted from vendor’s primary currency into the transaction currency. The field value is available only in edit mode. This field is visible after you customize the vendor bill. To display this field, enable accounts payable preferences: 1. Go to Setup >Accounting > Preferences > Accounting Preferences. 2. In the Accounts Payable section, check the Vendor Credit Limit Warnings and Vendor Credit Limit Includes Orders boxes. 3. Click Save. 4. In the vendor bill Customize menu, click Customize Form. 5. In the Screen Fields subtab, beside Available Vendor Credit, check the Show box. 6. Click Save. If the transaction exceeds the vendor’s credit limit, a warning message appears displaying the exceeded credit amount. The message does not prevent you from saving the transaction.",
             "format": "double",
             "nullable": true
           },
@@ -103042,7 +103042,7 @@
           "creditLimit": {
             "title": "Credit Limit",
             "type": "number",
-            "description": "Enter an optional credit limit for your purchases from this vendor. If you have a NetSuite OneWorld account, enter the global credit limit for this vendor and any assigned subsidiary. This value can exceed the sum of the vendor and subsidiary credit limits. This credit limit sets a maximum currency amount that should be spent using credit without making a payment. The value displays in the vendor\u2019s primary currency. The default is no value, or no credit limit. You can place the vendor on hold by entering 0 (zero.) Any new purchase order or vendor bill transaction displays a warning message. You cannot enter a negative value. NetSuite validates the transaction amounts on purchase orders and vendor bills against the global credit limit specified in the Credit Limit field. NetSuite does not include individual subsidiary credit limits in the global credit limit validation.",
+            "description": "Enter an optional credit limit for your purchases from this vendor. If you have a NetSuite OneWorld account, enter the global credit limit for this vendor and any assigned subsidiary. This value can exceed the sum of the vendor and subsidiary credit limits. This credit limit sets a maximum currency amount that should be spent using credit without making a payment. The value displays in the vendor’s primary currency. The default is no value, or no credit limit. You can place the vendor on hold by entering 0 (zero.) Any new purchase order or vendor bill transaction displays a warning message. You cannot enter a negative value. NetSuite validates the transaction amounts on purchase orders and vendor bills against the global credit limit specified in the Credit Limit field. NetSuite does not include individual subsidiary credit limits in the global credit limit validation.",
             "format": "double",
             "nullable": true
           },
@@ -103327,7 +103327,7 @@
           "compressedImageQuality": {
             "title": "Compressed Image Quality",
             "type": "string",
-            "description": "Select the quality level you want the compressed images to have: * Low (maximum compression) - minor reduction in quality * Standard - minor reduction in quality when images are zoomed * Optimum (recommended) \u2013 occasional minor reduction in quality when images are zoomed * Very High (minimum compression) - no noticeable reduction in quality at any time",
+            "description": "Select the quality level you want the compressed images to have: * Low (maximum compression) - minor reduction in quality * Standard - minor reduction in quality when images are zoomed * Optimum (recommended) – occasional minor reduction in quality when images are zoomed * Very High (minimum compression) - no noticeable reduction in quality at any time",
             "nullable": true
           },
           "confPageTrackingHtml": {
@@ -103421,7 +103421,7 @@
           "includeVatWithPrices": {
             "title": "Prices Include Tax",
             "type": "boolean",
-            "description": "For UK accounts, check this box to include VAT in the item prices on lists and descriptions in your site as follows: \u00a3100.00 (Incl. VAT)."
+            "description": "For UK accounts, check this box to include VAT in the item prices on lists and descriptions in your site as follows: £100.00 (Incl. VAT)."
           },
           "internalId": {
             "title": "Internal ID",
@@ -103550,7 +103550,7 @@
           "relatedItemsDescription": {
             "title": "Related Items Description",
             "type": "string",
-            "description": "Enter a brief description of the list of Related Items, that you set up in NetSuite. A list of related items will show on the item details page. For example, you can enter \u201cIf you like these items, you may also like:\u201d",
+            "description": "Enter a brief description of the list of Related Items, that you set up in NetSuite. A list of related items will show on the item details page. For example, you can enter “If you like these items, you may also like:”",
             "nullable": true
           },
           "relatedItemsLayout": {
@@ -103574,7 +103574,7 @@
           "requireTermsAndConditions": {
             "title": "Require Terms and Conditions",
             "type": "boolean",
-            "description": "Check this box to have customers to agree to the terms of the product or service they are buying before checking out of your store. This places an \u201cI Agree\u201d checkbox that customers must check to show that they agree to your terms. They can view the full terms and conditions by clicking a link that opens a popup window. If you use the Advanced Site Customization feature, you can customize the name of this checkbox at Commerce > Content Management > Customize Text or Commerce > Site Builder > Customize Text."
+            "description": "Check this box to have customers to agree to the terms of the product or service they are buying before checking out of your store. This places an “I Agree” checkbox that customers must check to show that they agree to your terms. They can view the full terms and conditions by clicking a link that opens a popup window. If you use the Advanced Site Customization feature, you can customize the name of this checkbox at Commerce > Content Management > Customize Text or Commerce > Site Builder > Customize Text."
           },
           "sApproveOrderCopyEmail": {
             "title": "BCC Order Approved Recipient Emails",
@@ -103767,12 +103767,12 @@
           "showShippingEstimator": {
             "title": "Show Shipping Estimator in Cart",
             "type": "boolean",
-            "description": "* In Site Builder websites, check this box to give customers an estimate of shipping costs before they complete shipping information in checkout. The lowest estimated shipping cost is displayed by default. If you offer real-time rates, a customer can enter a zip code to receive an estimate. If the order qualifies for free shipping, \u201cFree Shipping\u201d is displayed. * In SuiteCommerce Advanced websites, you can check this box if you do not have a default Shipping Method chosen. The Shipping Estimator shows the lowest shipping cost from available Shipping Methods."
+            "description": "* In Site Builder websites, check this box to give customers an estimate of shipping costs before they complete shipping information in checkout. The lowest estimated shipping cost is displayed by default. If you offer real-time rates, a customer can enter a zip code to receive an estimate. If the order qualifies for free shipping, “Free Shipping” is displayed. * In SuiteCommerce Advanced websites, you can check this box if you do not have a default Shipping Method chosen. The Shipping Estimator shows the lowest shipping cost from available Shipping Methods."
           },
           "showTellAFriendLink": {
             "title": "Show \"Tell a Friend\" Link",
             "type": "boolean",
-            "description": "Checking this box adds a \u201cTell A Friend\u201d link to the detailed description page for each item published to your site. When a shopper on your site clicks the Tell a Friend link, an email editor opens up. The subject of the email message is \u201cHi There,\u201d by default. The content includes the text, \u201cI thought you would like to have a look at this product at,\u201d followed by a link to the item on your site. You can customize the text in the email message by going to > > Content > Customize Text."
+            "description": "Checking this box adds a “Tell A Friend” link to the detailed description page for each item published to your site. When a shopper on your site clicks the Tell a Friend link, an email editor opens up. The subject of the email message is “Hi There,” by default. The content includes the text, “I thought you would like to have a look at this product at,” followed by a link to the item on your site. You can customize the text in the email message by going to > > Content > Customize Text."
           },
           "sitePortletStyle": {
             "$ref": "#/components/schemas/EnumValue"
@@ -103815,7 +103815,7 @@
           "upsellDescription": {
             "title": "Upsell Description",
             "type": "string",
-            "description": "Enter a brief description of the upsell correlated items list to show above the list of recommended items in your site. For example, you can enter \u201cCustomers Who Bought This Item Also Bought:\u201d",
+            "description": "Enter a brief description of the upsell correlated items list to show above the list of recommended items in your site. For example, you can enter “Customers Who Bought This Item Also Bought:”",
             "nullable": true
           },
           "upsellItems": {

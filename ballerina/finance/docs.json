@@ -9,7 +9,6 @@
   "key-features": [
     "284 typed operations for 52 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
-    "Transform operations for the records that NetSuite can create from another record",
     "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
   ],
   "record-types": "`Account`, `AccountingBook`, `AccountingPeriod`, `JournalEntry`, `AdvIntercompanyJournalEntry`, `IntercompanyJournalEntry`, `StatisticalJournalEntry`, `PeriodEndJournal`, `TaxAdjustmentJournalEntry`, `AnalyticalImpact`, `ImpactSubcategory`, `BankingStatement`, `BankingTransaction`, `BankRecSuggestion`, `TransactionMatch`, `BudgetCategory`, `BudgetExchangeRate`, `Budgetimport`, `ConsolidatedExchangeRate`, `Currency`, `CurrencyRate`, `Check`, `CreditCardCharge`, `CreditCardRefund`, `Deposit`, `ExpenseCategory`, `FairValueFormula`, `FairValuePrice`, `GLNumberingSequence`, `GlobalAccountMapping`, `ItemAccountMapping`, `Nexus`, `SalesTaxItem`, `TaxAcct`, `TaxGroup`, `TaxLiabilityPayment`, `TaxSchedule`, `TaxType`, `Term`, `PaymentMethod`, `PaymentAdjustment`, `PaymentCard`, `PaymentCardToken`, `PaymentTokenType`, `GeneralToken`, `AutomatedClearingHouse`, `DigitalWalletConfiguration`, `RevRecFieldMapping`, `RevRecSchedule`, `RevRecTemplate`, `OtherName`, `OtherNameCategory`",

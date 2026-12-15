@@ -22,6 +22,9 @@ import ballerina/url;
 const MOCK_PORT = 9595;
 const MOCK_URL = "http://localhost:9595";
 const MOCK_ACCOUNT_ID = "1234567_SB1";
+// The URLs of the account, which the client signs also when it sends the requests to another URL
+const MOCK_ACCOUNT_SERVICE_URL = "https://1234567-sb1.suitetalk.api.netsuite.com";
+const MOCK_ACCOUNT_RESTLET_URL = "https://1234567-sb1.restlets.api.netsuite.com";
 const MOCK_CLIENT_ID = "mock-client-id";
 const MOCK_CERTIFICATE_ID = "mock-certificate-id";
 const PRIVATE_KEY_PATH = "tests/resources/private.key";
@@ -213,7 +216,7 @@ isolated function handleTokenRequest(http:Request request) returns http:Response
     json iat = claims["iat"];
     json exp = claims["exp"];
     json scope = claims["scope"];
-    if claims["iss"] != MOCK_CLIENT_ID || claims["aud"] != MOCK_URL + TOKEN_PATH || iat !is int || exp !is int
+    if claims["iss"] != MOCK_CLIENT_ID || claims["aud"] != MOCK_ACCOUNT_SERVICE_URL + TOKEN_PATH || iat !is int || exp !is int
             || exp - iat <= 0 || exp - iat >= 3600 || scope !is json[] || scope.length() == 0 {
         return oauthErrorResponse("invalid_request");
     }
@@ -245,6 +248,10 @@ isolated function authorize(http:Request request, string method, string path, st
         if mockState.isValidToken(authorization.substring(7)) {
             return;
         }
+        http:Response rejected = errorResponse(401, "Unauthorized", "Invalid login attempt.", "INVALID_LOGIN");
+        rejected.setHeader("WWW-Authenticate",
+            string `Bearer realm="${MOCK_ACCOUNT_ID}", error="invalid_token", error_description="Invalid login attempt."`);
+        return rejected;
     } else if authorization is string && authorization.startsWith("OAuth ") {
         string nonce = headerParam(authorization, "oauth_nonce");
         string timestamp = headerParam(authorization, "oauth_timestamp");
@@ -261,7 +268,8 @@ isolated function authorize(http:Request request, string method, string path, st
                 }
             }
         }
-        string expected = check buildTbaAuthorization(mockTbaConfig, MOCK_ACCOUNT_ID, method, MOCK_URL + path,
+        string expected = check buildTbaAuthorization(mockTbaConfig, MOCK_ACCOUNT_ID, method,
+            (path.startsWith("/app/site/hosting/") ? MOCK_ACCOUNT_RESTLET_URL : MOCK_ACCOUNT_SERVICE_URL) + path,
             queryParams, nonce, timestamp);
         if nonce != "" && timestamp != "" && authorization == expected {
             return;

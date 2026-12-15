@@ -8,7 +8,7 @@ _Edition_: Swan Lake
 
 Oracle publishes no static OpenAPI specification for the NetSuite REST record service. Each account serves its own specification from the metadata catalog (`GET /services/rest/record/v1/metadata-catalog?select=<record types>` with the `Accept: application/swagger+json` header), and that specification includes the custom fields and custom record types of the account.
 
-`openapi.json` in this directory is derived from the metadata catalog of a NetSuite sandbox account (NetSuite release 2026.2). It holds the schemas of the record types that the connector provides typed records for. The connector's operations are written by hand and are not generated from it.
+`openapi.json` in this directory is derived from the metadata catalog of a NetSuite sandbox account (NetSuite release 2026.2). It holds the schemas of the record types that the connector provides typed records for. The `netsuite` package is written by hand and is not generated from it. The packages of the business areas are generated from it and from `operations.json`, as described below.
 
 ## Sanitations
 
@@ -28,19 +28,40 @@ These changes were made to the downloaded specification, in this order.
 8. **Left four arrays untyped.** Oracle's specification declares `quantity` of the `*-priceElement` schemas as an array without an item schema, which is not valid OpenAPI.
 9. **Cleaned up text.** HTML entities in titles and descriptions were decoded, and a title is used as the description of a property that has none.
 10. **Sorted** the schemas and their properties by name.
+11. **Declared five date fields as strings.** Oracle's specification declares `tokenExpirationDate` of `GeneralToken`, `expirationDate` and `validFromDate` of `PaymentCard`, and `cardExpirationDate` and `tokenExpirationDate` of `PaymentCardToken` as objects, but NetSuite sends and accepts them as strings such as `"2029-12"`.
+
+`docs/spec/operations.json` lists the methods that NetSuite offers on each path of the record service: the collection path, the `/{id}` path and the `/{id}/!transform/{type}` paths of each record type. It was taken from the paths of the same sanitized specification, whose paths are not kept in `openapi.json`.
 
 ## Generating the packages
 
-The packages of the business areas (`ballerina/sales`, `ballerina/finance` and so on) are generated in three steps. The `netsuite` package is written by hand.
+The `netsuite` package is written by hand. The packages of the business areas (`ballerina/sales`, `ballerina/finance` and so on) are generated from `docs/spec/openapi.json` and `docs/spec/operations.json` in four steps. Run them from the root of the repository. They reproduce the committed packages.
 
-1. Generate the record types from the sanitized specification with the Ballerina OpenAPI tool. Only the generated `types.bal` is used. `--nullable` makes every field accept `null`, because NetSuite returns `null` for empty fields.
+1. Generate the record types from the schemas with the Ballerina OpenAPI tool. Only the generated `types.bal` is used. `--nullable` makes every field accept `null`, because NetSuite returns `null` for empty fields.
 
     ```bash
-    bal openapi -i docs/spec/openapi.json --mode client --nullable -o <output directory>
+    mkdir -p build/gen/oas
+    bal openapi -i docs/spec/openapi.json --mode client --nullable -o build/gen/oas
     ```
 
-2. Generate the client and the tests of each area from the paths of the sanitized specification with `docs/sanitation/gen_area_clients.py`. Each record type is assigned to one area, and an operation is generated only for a path and method that the specification has.
+2. Generate the client and the tests of each area. Each record type is assigned to one area in the script, and an operation is generated only for a path and method that `operations.json` has.
 
-3. Generate the packages with `docs/sanitation/gen_area_packages.py` and `docs/sanitation/gen_area_scaffolding.py`. Each package gets its client, its tests, only the record types that its operations use, a `docs.json` file, and a README from `build-config/resources/README.md`. A record type that several areas use is repeated in each of them, so the packages do not depend on each other.
+    ```bash
+    python3 -I docs/sanitation/gen_area_clients.py docs/spec/operations.json docs/spec/openapi.json build/gen/areas
+    ```
 
-The scripts make one change to the generated types: the `id` of `EnumValue` accepts a boolean as well as a string. NetSuite returns a boolean `id` in the enumeration value of a yes or no field, for example `dateDriven` of a payment term, although the specification declares a string.
+3. Generate the packages. Each package gets its client, its tests and only the record types that its operations use. A record type that several areas use is repeated in each of them, so the packages do not depend on each other.
+
+    ```bash
+    python3 -I docs/sanitation/gen_area_packages.py build/gen/oas/types.bal build/gen/areas .
+    ```
+
+4. Generate the build file, `Ballerina.toml`, `docs.json` and the README of each package from the templates in `build-config/resources`, and register the packages in the Gradle build and the workflows.
+
+    ```bash
+    python3 -I docs/sanitation/gen_area_scaffolding.py .
+    ```
+
+The scripts make two changes to the generated code:
+
+- The `id` of `EnumValue` accepts a boolean as well as a string. NetSuite returns a boolean `id` in the enumeration value of a yes or no field, for example `dateDriven` of a payment term, although the specification declares a string.
+- The typed `get` operations do not offer `simpleEnumFormat`, because the typed records expect an enumeration value as an object.

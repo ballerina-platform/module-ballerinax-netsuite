@@ -28,12 +28,12 @@ description = 'Ballerina - Oracle NetSuite CRM connector'
 
 def packageName = "netsuite.crm"
 def moduleVersion = project.crmVersion.replace("-SNAPSHOT", "")
-// The version of the netsuite package that this package is built on
+// The released version of the netsuite package that this package is built on
 def netsuiteDependency = """
 [[dependency]]
 org = "ballerinax"
 name = "netsuite"
-version = "${project.netsuiteVersion.replace("-SNAPSHOT", "")}"
+version = "${project.netsuiteBaseVersion}"
 """
 def ballerinaTomlFile = file("${project.projectDir}/Ballerina.toml")
 

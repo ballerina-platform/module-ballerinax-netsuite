@@ -38,11 +38,13 @@ isolated class OAuth2TokenProvider {
     private string token = "";
     private int expiresAt = 0;
 
+    // `accountServiceUrl` is the URL of the REST web services of the account, which is the audience that
+    // NetSuite expects also when `tokenClient` sends the request through a proxy or gateway.
     isolated function init(http:Client tokenClient, OAuth2ClientCredentialsConfig & readonly config,
-            string serviceUrl) {
+            string accountServiceUrl) {
         self.tokenClient = tokenClient;
         self.config = config;
-        self.audience = serviceUrl + TOKEN_PATH;
+        self.audience = accountServiceUrl + TOKEN_PATH;
     }
 
     // Returns the cached token, or a new one when there is none yet, it is about to expire, or it is
@@ -83,7 +85,8 @@ isolated class OAuth2TokenProvider {
                 lifetime = parsed is int ? parsed : DEFAULT_TOKEN_LIFETIME;
             }
             self.token = accessToken;
-            self.expiresAt = issuedAt + lifetime - TOKEN_EXPIRY_SKEW;
+            // A token with a short lifetime is used for half of it, so that it is not replaced on every request
+            self.expiresAt = issuedAt + lifetime - int:min(TOKEN_EXPIRY_SKEW, lifetime / 2);
             return self.token;
         }
     }

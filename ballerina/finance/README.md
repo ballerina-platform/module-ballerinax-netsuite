@@ -6,7 +6,6 @@ The `ballerinax/netsuite.finance` connector provides typed operations for the Fi
 
 - 284 typed operations for 52 record types
 - Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type
-- Transform operations for the records that NetSuite can create from another record
 - OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector
 
 The connector has operations for these record types:
@@ -44,6 +43,15 @@ final finance:Client financeClient = check new ({
         privateKey: {path: privateKeyPath}
     }
 });
+```
+
+Set the values in a `Config.toml` file in the project directory:
+
+```toml
+accountId = "<account ID>"
+clientId = "<client ID of the integration record>"
+certificateId = "<certificate ID of the mapping>"
+privateKeyPath = "<path of the private key file>"
 ```
 
 ### Step 3: Call an operation

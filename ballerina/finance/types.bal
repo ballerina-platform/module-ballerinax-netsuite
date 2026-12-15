@@ -2365,6 +2365,7 @@ public type DigitalWalletConfiguration record {
     int? version?;
 };
 
+# A value of an enumeration field.
 public type EnumValue record {
     # Internal identifier of the value. NetSuite returns a boolean for a field that holds a yes or no choice
     string|boolean? id?;
@@ -2584,7 +2585,7 @@ public type GeneralToken record {
     # Token
     string? token?;
     # Token Expiration Date
-    record {}? tokenExpirationDate?;
+    string? tokenExpirationDate?;
     # A value of an enumeration field.
     EnumValue? tokenFamily?;
     # Token Namespace
@@ -3357,6 +3358,7 @@ public type JournalEntryLineElement record {
     decimal? taxRate1?;
 };
 
+# A hypermedia link.
 public type Link record {
     # Hypertext Reference
     string? href?;
@@ -3837,7 +3839,7 @@ public type PaymentCard record {
     # A reference to another record.
     RecordRef? entity?;
     # Expiration Date
-    record {}? expirationDate?;
+    string? expirationDate?;
     # External ID
     string? externalId?;
     # Internal ID
@@ -3875,7 +3877,7 @@ public type PaymentCard record {
     string? street?;
     NsResourceCollection? supportedOperations?;
     # Valid From / Start Date (MM/YYYY)
-    record {}? validFromDate?;
+    string? validFromDate?;
     # Card Zip Code
     string? zipCode?;
 };
@@ -3884,7 +3886,7 @@ public type PaymentCardToken record {
     # A value of an enumeration field.
     EnumValue? cardBrand?;
     # Expiration Date
-    record {}? cardExpirationDate?;
+    string? cardExpirationDate?;
     # Issuer Identification Number
     string? cardIssuerIdNumber?;
     # Last Four Digits
@@ -3925,7 +3927,7 @@ public type PaymentCardToken record {
     # Token
     string? token?;
     # Token Expiration Date
-    record {}? tokenExpirationDate?;
+    string? tokenExpirationDate?;
     # A value of an enumeration field.
     EnumValue? tokenFamily?;
     # Token Namespace
@@ -4097,6 +4099,7 @@ public type PeriodEndJournalLineElement record {
     string? refName?;
 };
 
+# A reference to another record.
 public type RecordRef record {
     # External identifier
     string? externalId?;

@@ -172,6 +172,16 @@ isolated function readJsonOrText(http:Response response) returns json|Error {
 }
 
 // Builds the error of an unsuccessful response.
+// Whether NetSuite refused the request because the access token is invalid or expired (RFC 6750). NetSuite
+// reports this in the `WWW-Authenticate` header, with the status code 400 or 401.
+isolated function isInvalidTokenResponse(http:Response response) returns boolean {
+    if response.statusCode != http:STATUS_UNAUTHORIZED && response.statusCode != http:STATUS_BAD_REQUEST {
+        return false;
+    }
+    string|http:HeaderNotFoundError challenge = response.getHeader("WWW-Authenticate");
+    return challenge is string && challenge.includes("invalid_token");
+}
+
 isolated function toApiError(http:Response response) returns ApiError {
     string|http:ClientError text = response.getTextPayload();
     json body = ();

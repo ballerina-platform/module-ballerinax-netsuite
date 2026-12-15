@@ -102,6 +102,12 @@ Use TBA only for an integration that already depends on it. NetSuite does not ac
 Configure the connector with these four values:
 
 ```ballerina
+configurable string accountId = ?;
+configurable string consumerKey = ?;
+configurable string consumerSecret = ?;
+configurable string tokenId = ?;
+configurable string tokenSecret = ?;
+
 netsuite:Client netsuiteClient = check new ({
     accountId,
     auth: {
@@ -143,9 +149,24 @@ final netsuite:Client netsuiteClient = check new ({
 });
 ```
 
+Set the values in a `Config.toml` file in the project directory:
+
+```toml
+accountId = "<account ID>"
+clientId = "<client ID of the integration record>"
+certificateId = "<certificate ID of the mapping>"
+privateKeyPath = "<path of the private key file>"
+```
+
 To use token-based authentication instead, pass the consumer key and secret of the integration record and the ID and secret of an access token:
 
 ```ballerina
+configurable string accountId = ?;
+configurable string consumerKey = ?;
+configurable string consumerSecret = ?;
+configurable string tokenId = ?;
+configurable string tokenSecret = ?;
+
 final netsuite:Client netsuiteClient = check new ({
     accountId,
     auth: {consumerKey, consumerSecret, tokenId, tokenSecret}

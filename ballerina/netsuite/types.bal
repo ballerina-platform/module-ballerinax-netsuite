@@ -278,7 +278,7 @@ public type RecordType record {
     # Name of the record type, for example `customer`
     string name;
     # Links to the metadata of the record type
-    json[] links?;
+    Link[] links?;
 };
 
 # Concurrency limits of the account and of the integration.

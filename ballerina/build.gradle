@@ -26,6 +26,37 @@ subprojects {
     }
 }
 
+// The other packages are built on a released version of the netsuite package (netsuiteBaseVersion in
+// gradle.properties). Gradle builds each package in a clean container, which gets that version from
+// Ballerina Central. Until the version is released, these packages cannot be built in this way, so their
+// tasks are skipped with a warning. This lets the first release of the netsuite package run. The pull
+// request workflow builds and tests them against the netsuite package of the branch.
+gradle.taskGraph.whenReady { graph ->
+    def areaTasks = graph.allTasks.findAll {
+        it.project.parent == project && it.project.name != 'netsuite' && it.name != 'clean'
+    }
+    if (areaTasks.isEmpty()) {
+        return
+    }
+    def baseVersion = project.netsuiteBaseVersion
+    def released = true
+    try {
+        def connection = new URL(
+            "https://api.central.ballerina.io/2.0/registry/packages/ballerinax/netsuite/${baseVersion}").openConnection()
+        connection.connectTimeout = 15000
+        connection.readTimeout = 15000
+        // Only a clear answer that the version does not exist skips the builds
+        released = connection.responseCode != 404
+    } catch (IOException e) {
+        logger.warn("Could not check Ballerina Central for ballerinax/netsuite:${baseVersion}: ${e.message}")
+    }
+    if (!released) {
+        logger.warn("ballerinax/netsuite:${baseVersion} is not on Ballerina Central yet. Skipping the tasks of: " +
+            areaTasks.collect { it.project.name }.unique().join(', '))
+        areaTasks.each { it.enabled = false }
+    }
+}
+
 task build {
     dependsOn(':netsuite-ballerina:netsuite:build')
     dependsOn(':netsuite-ballerina:sales:build')

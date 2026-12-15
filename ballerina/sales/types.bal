@@ -3861,6 +3861,7 @@ public type DiscountItem record {
     string? vendorName?;
 };
 
+# A value of an enumeration field.
 public type EnumValue record {
     # Internal identifier of the value. NetSuite returns a boolean for a field that holds a yes or no choice
     string|boolean? id?;
@@ -6256,6 +6257,7 @@ public type LeadSource record {
     string? refName?;
 };
 
+# A hypermedia link.
 public type Link record {
     # Hypertext Reference
     string? href?;
@@ -7112,6 +7114,7 @@ public type PromotionCodePartnersElement record {
     string? refName?;
 };
 
+# A reference to another record.
 public type RecordRef record {
     # External identifier
     string? externalId?;

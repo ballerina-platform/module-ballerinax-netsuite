@@ -9,15 +9,16 @@ root = sys.argv[1]
 areas = json.load(open(os.path.join(root, 'docs', 'sanitation', 'areas.json')))
 license_header = open(os.path.join(root, 'ballerina', 'netsuite', 'build.gradle')).read().split('*/')[0] + '*/\n'
 base_gradle = open(os.path.join(root, 'ballerina', 'netsuite', 'build.gradle')).read().split('*/', 1)[1]
+base_version = re.search(r'(?m)^netsuiteBaseVersion=(.+)$', open(os.path.join(root, 'gradle.properties')).read()).group(1).strip()
 toml_template = open(os.path.join(root, 'build-config', 'resources', 'Ballerina.toml')).read()
 
-# The area packages need the base package of the same line of development
-BASE_DEPENDENCY = '''// The version of the netsuite package that this package is built on
+# The area packages are built on a released version of the base package (netsuiteBaseVersion in gradle.properties)
+BASE_DEPENDENCY = '''// The released version of the netsuite package that this package is built on
 def netsuiteDependency = """
 [[dependency]]
 org = "ballerinax"
 name = "netsuite"
-version = "${project.netsuiteVersion.replace("-SNAPSHOT", "")}"
+version = "${project.netsuiteBaseVersion}"
 """
 '''
 
@@ -35,7 +36,8 @@ for area, info in areas.items():
         'key-features': [
             f'{info["operations"]} typed operations for {len(info["recordTypes"])} record types',
             'Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type',
-            'Transform operations for the records that NetSuite can create from another record',
+            *(['Transform operations for the records that NetSuite can create from another record']
+              if 'remote isolated function transform' in open(os.path.join(out, 'client.bal')).read() else []),
             'OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector',
         ],
         'record-types': ', '.join(f'`{name}`' for name in info['recordTypes']),
@@ -60,11 +62,11 @@ for area, info in areas.items():
     gradle = gradle.replace("versionProperties = ['netsuiteVersion']", f"versionProperties = ['{area}Version']")
     gradle = gradle.replace("tagTemplate = 'netsuite-v${version}'", f"tagTemplate = '{area}-v${{version}}'")
     gradle = gradle.replace('requireBranch = "release-netsuite-${moduleVersion}"', f'requireBranch = "release-{area}-${{moduleVersion}}"')
-    assert gradle.count('netsuiteVersion') == 1 and f'"netsuite.{area}"' in gradle
+    assert gradle.count('netsuiteBaseVersion') == 1 and 'netsuiteVersion' not in gradle and f'"netsuite.{area}"' in gradle
     open(os.path.join(out, 'build.gradle'), 'w').write(license_header + gradle)
     toml = toml_template.replace('@package.name@', f'netsuite.{area}').replace('@toml.version@', '1.0.0')
     toml = toml.replace('@display.name@', docs['display-name']).replace('@keywords@', keywords)
-    toml = toml.replace('@dependencies@', '\n[[dependency]]\norg = "ballerinax"\nname = "netsuite"\nversion = "4.0.0"\n')
+    toml = toml.replace('@dependencies@', '\n[[dependency]]\norg = "ballerinax"\nname = "netsuite"\nversion = "%s"\n' % base_version)
     open(os.path.join(out, 'Ballerina.toml'), 'w').write(toml)
 
 # The README of each package, from the shared template and the docs.json of the package

@@ -46,6 +46,15 @@ final sales:Client salesClient = check new ({
 });
 ```
 
+Set the values in a `Config.toml` file in the project directory:
+
+```toml
+accountId = "<account ID>"
+clientId = "<client ID of the integration record>"
+certificateId = "<certificate ID of the mapping>"
+privateKeyPath = "<path of the private key file>"
+```
+
 ### Step 3: Call an operation
 
 ```ballerina

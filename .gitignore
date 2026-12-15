@@ -56,3 +56,6 @@ docker.env
 
 # Local configuration with credentials
 Config.toml
+
+# Python
+__pycache__/

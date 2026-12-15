@@ -9,7 +9,6 @@
   "key-features": [
     "30 typed operations for 5 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
-    "Transform operations for the records that NetSuite can create from another record",
     "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
   ],
   "record-types": "`Subsidiary`, `Department`, `Classification`, `Location`, `WebSite`",
