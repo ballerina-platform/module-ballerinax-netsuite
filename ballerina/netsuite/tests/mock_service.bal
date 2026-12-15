@@ -327,6 +327,15 @@ isolated function handleRecord(http:Request request, string method, string[] seg
             if method != "GET" && method != "DELETE" && (body !is map<json> || body["items"] !is json[]) {
                 return errorResponse(400, "Bad Request", "The items array is required.", "INVALID_CONTENT");
             }
+            if request.hasHeader("X-NetSuite-Idempotency-Key")
+                && check request.getHeader("X-NetSuite-Idempotency-Key") == "already-used-key" {
+                // NetSuite does not start a second job for a key that it has seen
+                http:Response duplicate = errorResponse(400, "Conflict", "A job with the given idempotency key "
+                    + "was already submitted. See the \"Location\" header for a link to the previously "
+                    + "submitted job.", "IDEMPOTENCY_ERROR");
+                duplicate.setHeader("Location", ASYNC_PATH + "/55");
+                return duplicate;
+            }
             http:Response response = new;
             response.statusCode = 202;
             response.setHeader("Preference-Applied", "respond-async");

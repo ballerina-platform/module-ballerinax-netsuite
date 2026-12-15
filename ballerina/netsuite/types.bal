@@ -160,7 +160,8 @@ public type UpdateOptions record {|
 public type BatchOptions record {|
     # Whether NetSuite processes the records of the batch in parallel instead of in sequence
     boolean parallel = false;
-    # A unique key (for example a UUID) that makes NetSuite run the request only once
+    # A unique key (for example a UUID) that makes NetSuite run the request only once. A request that
+    # repeats the key returns the job of the first request
     string idempotencyKey?;
 |};
 
@@ -318,6 +319,8 @@ public type ApiErrorDetails record {|
     ErrorDetail[] errorDetails;
     # Response body
     json body?;
+    # Value of the `Location` header of the response, when NetSuite returned one
+    string location?;
 |};
 
 # An error of the NetSuite connector.

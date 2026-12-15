@@ -227,8 +227,7 @@ public isolated client class Client {
             returns AsyncJobReference|Error {
         string path = check recordPath(recordType);
         QueryParam[] params = [["expandRecords", "true"], ["ids", check joinIds(ids)]];
-        http:Response response = check self.send(http:GET, path, params, batchHeaders(options));
-        return toAsyncJobReference(response);
+        return toBatchJob(self.send(http:GET, path, params, batchHeaders(options)));
     }
 
     # Deletes up to 100 records in one asynchronous batch job.
@@ -241,8 +240,7 @@ public isolated client class Client {
             returns AsyncJobReference|Error {
         string path = check recordPath(recordType);
         QueryParam[] params = [["ids", check joinIds(ids)]];
-        http:Response response = check self.send(http:DELETE, path, params, batchHeaders(options));
-        return toAsyncJobReference(response);
+        return toBatchJob(self.send(http:DELETE, path, params, batchHeaders(options)));
     }
 
     # Gets the status of an asynchronous job.
@@ -518,9 +516,8 @@ public isolated client class Client {
         }
         json[] items = from record {} item in records
             select item.toJson();
-        http:Response response = check self.send(method, path, headers = batchHeaders(options),
-            payload = {items}, contentType = MEDIA_COLLECTION);
-        return toAsyncJobReference(response);
+        return toBatchJob(self.send(method, path, headers = batchHeaders(options), payload = {items},
+            contentType = MEDIA_COLLECTION));
     }
 
     // Sends a request with the authorization of the configured authentication type, and returns the response
@@ -714,6 +711,24 @@ isolated function toRecordLocation(http:Response response) returns RecordLocatio
         return ();
     }
     return {id: lastPathSegment(location), location};
+}
+
+// Returns the job of a batch request. When a request repeats an idempotency key, NetSuite does not start a
+// second job: it answers with the `IDEMPOTENCY_ERROR` code and the `Location` of the job of the first request,
+// which is returned here, so that a caller that lost the first response can still follow the job.
+isolated function toBatchJob(http:Response|Error result) returns AsyncJobReference|Error {
+    if result is ApiError {
+        ApiErrorDetails details = result.detail();
+        string? location = details?.location;
+        boolean repeated = details.errorDetails.some(detail => detail?.errorCode == IDEMPOTENCY_ERROR_CODE);
+        if location is string && repeated {
+            return {jobId: lastPathSegment(location), location};
+        }
+    }
+    if result is Error {
+        return result;
+    }
+    return toAsyncJobReference(result);
 }
 
 isolated function toAsyncJobReference(http:Response response) returns AsyncJobReference|Error {

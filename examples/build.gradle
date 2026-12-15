@@ -33,15 +33,19 @@ def runExamples = { String command ->
     execHelper.execOperations.exec {
         workingDir project.projectDir
         if (Os.isFamily(Os.FAMILY_WINDOWS)) {
-            commandLine 'cmd', "/c", "build.bat ${command} && exit %ERRORLEVEL%"
+            // The script needs a POSIX shell, such as Git Bash, on the PATH
+            commandLine 'sh', "/c", "chmod +x ./build.sh && ./build.sh ${command} ${graalvmFlag} && exit %%ERRORLEVEL%%"
         } else {
             commandLine 'sh', "-c", "chmod +x ./build.sh && ./build.sh ${command} ${graalvmFlag}"
         }
     }
 }
 
-// Runs the examples. They call NetSuite, so each example needs a Config.toml with the credentials of an account.
+// Runs the examples against a NetSuite account, so each example needs a Config.toml with the credentials of
+// an account. The task does nothing unless it is asked for with -PrunExamples, so that `./gradlew test`
+// needs no account: ./gradlew :netsuite-examples:test -PrunExamples
 task test {
+    onlyIf { project.hasProperty("runExamples") }
     doLast {
         runExamples("run")
     }
@@ -50,7 +54,7 @@ task test {
 // Compiles the examples against the packages of this repository.
 task build {
     gradle.taskGraph.whenReady { graph ->
-        if (graph.hasTask(":netsuite-examples:test")) {
+        if (graph.hasTask(":netsuite-examples:test") && project.hasProperty("runExamples")) {
             build.enabled = false
         }
     }

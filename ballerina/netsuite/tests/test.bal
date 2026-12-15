@@ -841,6 +841,35 @@ function testConnectionFailure() returns error? {
     test:assertFalse(result is ApiError);
 }
 
+@test:Config {groups: ["mock"]}
+function testBatchWithARepeatedIdempotencyKeyReturnsTheFirstJob() returns error? {
+    AsyncJobReference created = check oauthClient->createRecords("customer", [{"companyName": "A"}],
+        idempotencyKey = "already-used-key");
+    test:assertEquals(created.jobId, "55");
+    test:assertTrue(created.location.endsWith("/services/rest/async/v1/job/55"));
+    AsyncJobReference updated = check oauthClient->updateRecords("customer", [{"id": "1"}],
+        idempotencyKey = "already-used-key");
+    test:assertEquals(updated.jobId, "55");
+    AsyncJobReference upserted = check oauthClient->upsertRecords("customer", [{"externalId": "CID1"}],
+        idempotencyKey = "already-used-key");
+    test:assertEquals(upserted.jobId, "55");
+    AsyncJobReference fetched = check oauthClient->getRecords("customer", ["1"], idempotencyKey = "already-used-key");
+    test:assertEquals(fetched.jobId, "55");
+    AsyncJobReference deleted = check oauthClient->deleteRecords("customer", ["1"],
+        idempotencyKey = "already-used-key");
+    test:assertEquals(deleted.jobId, "55");
+}
+
+@test:Config {groups: ["mock"]}
+function testApiErrorKeepsTheLocationHeader() {
+    // An error other than the repeated key stays an error
+    AsyncJobReference|Error result = oauthClient->createRecords("unknownType", [{"name": "A"}]);
+    test:assertTrue(result is ApiError);
+    if result is ApiError {
+        test:assertEquals(result.detail()?.location, ());
+    }
+}
+
 @test:Config {groups: ["unit"]}
 function testRetryConfigIsRejectedWithTokenBasedAuth() {
     Client|Error result = new ({

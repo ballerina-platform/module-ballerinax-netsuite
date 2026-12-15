@@ -43,5 +43,8 @@ develocity {
     buildScan {
         termsOfUseUrl = 'https://gradle.com/help/legal-terms-of-use'
         termsOfUseAgree = 'yes'
+        // A build scan holds the user name, host name and addresses of the machine, so a local build
+        // publishes one only when it is run with --scan
+        publishing.onlyIf { System.getenv("CI") != null || gradle.startParameter.buildScan }
     }
 }

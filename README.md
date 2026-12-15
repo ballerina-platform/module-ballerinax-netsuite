@@ -275,6 +275,8 @@ Execute the commands below to build from the source. To build one package, use i
 
 The tests run against a mock NetSuite service that the test suite starts, so they need no NetSuite account.
 
+The examples call a NetSuite account. To run them, add a `Config.toml` file to each example and run `./gradlew :netsuite-examples:test -PrunExamples`.
+
 ## Contribute to Ballerina
 
 As an open-source project, Ballerina welcomes contributions from the community.

@@ -35,6 +35,7 @@ const MEDIA_SELECT_OPTIONS = "application/vnd.oracle.resource+json; type=select-
 const HEADER_ACCEPT = "Accept";
 const HEADER_PREFER = "Prefer";
 const HEADER_IDEMPOTENCY_KEY = "X-NetSuite-Idempotency-Key";
+const IDEMPOTENCY_ERROR_CODE = "IDEMPOTENCY_ERROR";
 const HEADER_NAME_VALIDATION = "X-NetSuite-PropertyNameValidation";
 const HEADER_VALUE_VALIDATION = "X-NetSuite-PropertyValueValidation";
 const PREFER_ASYNC = "respond-async";
@@ -208,9 +209,20 @@ isolated function toApiError(http:Response response) returns ApiError {
     string message = string `NetSuite returned HTTP ${response.statusCode}`
         + (title is string ? string ` ${title}` : "")
         + (messages.length() > 0 ? string `: ${string:'join("; ", ...messages)}` : "");
+    string|http:HeaderNotFoundError locationHeader = response.getHeader(http:LOCATION);
+    string? location = locationHeader is string && locationHeader.trim() != "" ? locationHeader : ();
+    // An optional field of the error detail is set only when it has a value
+    if title is string && location is string {
+        return error ApiError(message, statusCode = details.statusCode, title = title,
+            errorDetails = details.errorDetails, body = body, location = location);
+    }
     if title is string {
         return error ApiError(message, statusCode = details.statusCode, title = title,
             errorDetails = details.errorDetails, body = body);
+    }
+    if location is string {
+        return error ApiError(message, statusCode = details.statusCode, errorDetails = details.errorDetails,
+            body = body, location = location);
     }
     return error ApiError(message, statusCode = details.statusCode, errorDetails = details.errorDetails,
         body = body);

@@ -47,7 +47,8 @@ public function main() returns error? {
     netsuite:RecordLocation created = check netsuiteClient->createRecord("salesOrder", salesOrder);
     io:println(string `Created sales order ${created.id}`);
 
-    // Bill the sales order: NetSuite creates the invoice from it
+    // Bill the sales order: NetSuite creates the invoice from it. The order must be approved, and its item
+    // must be one that can be invoiced before it is fulfilled (see the prerequisites of the example)
     netsuite:RecordLocation? invoice = check netsuiteClient->transformRecord("salesOrder", created.id, "invoice",
         {"memo": "Invoice of sales order " + created.id});
     io:println(invoice is netsuite:RecordLocation ? string `Created invoice ${invoice.id}` : "Created the invoice");
