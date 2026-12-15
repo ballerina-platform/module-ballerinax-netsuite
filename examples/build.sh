@@ -58,6 +58,7 @@ done
 
 # Loop through examples in the examples directory and execute the command
 echo "Processing examples in the examples directory..."
+FAILED_EXAMPLES=()
 cd "$BAL_EXAMPLES_DIR"
 for dir in "$BAL_EXAMPLES_DIR"/*/; do
   dir="${dir%/}" # Remove trailing slash
@@ -66,7 +67,15 @@ for dir in "$BAL_EXAMPLES_DIR"/*/; do
     continue
   fi
   echo "Processing example: $dir"
-  (cd "$dir" && bal "$BAL_CMD" $GRAALVM_FLAG)
+  # Go on with the other examples when one fails, and report the failure at the end
+  if ! (cd "$dir" && bal "$BAL_CMD" $GRAALVM_FLAG); then
+    FAILED_EXAMPLES+=("$(basename "$dir")")
+  fi
 done
+
+if [[ ${#FAILED_EXAMPLES[@]} -gt 0 ]]; then
+  echo "Failed examples: ${FAILED_EXAMPLES[*]}"
+  exit 1
+fi
 
 echo "Script execution completed successfully."

@@ -236,6 +236,8 @@ The `netsuite` connector provides practical examples that illustrate its usage i
 
 2. Download and install [Ballerina Swan Lake](https://ballerina.io/).
 
+    > **Note:** The examples are built with a shell script. On Windows, run the build from Git Bash, or install Git for Windows with the option that adds the Unix tools to the `PATH`, so that `sh` is available.
+
 3. Export a GitHub personal access token with read package permissions as follows:
 
     ```bash

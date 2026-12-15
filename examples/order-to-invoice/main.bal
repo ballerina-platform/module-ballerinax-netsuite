@@ -49,8 +49,15 @@ public function main() returns error? {
 
     // Bill the sales order: NetSuite creates the invoice from it. The order must be approved, and its item
     // must be one that can be invoiced before it is fulfilled (see the prerequisites of the example)
-    netsuite:RecordLocation? invoice = check netsuiteClient->transformRecord("salesOrder", created.id, "invoice",
-        {"memo": "Invoice of sales order " + created.id});
+    netsuite:RecordLocation?|netsuite:Error invoice = netsuiteClient->transformRecord("salesOrder", created.id,
+        "invoice", {"memo": "Invoice of sales order " + created.id});
+    if invoice is netsuite:Error {
+        // NetSuite refused to bill the order, for example because it is not approved or its item must be
+        // fulfilled first. Delete the order that this example created, so that nothing is left behind
+        check netsuiteClient->deleteRecord("salesOrder", created.id);
+        io:println(string `Deleted sales order ${created.id}, because it could not be billed`);
+        return invoice;
+    }
     io:println(invoice is netsuite:RecordLocation ? string `Created invoice ${invoice.id}` : "Created the invoice");
 
     // Update customers in one batch. NetSuite runs a batch as an asynchronous job
