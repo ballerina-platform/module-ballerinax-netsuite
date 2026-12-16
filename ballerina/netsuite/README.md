@@ -2,7 +2,7 @@
 
 [Oracle NetSuite](https://www.netsuite.com/) is a cloud ERP suite for financials, inventory, order management, CRM and e-commerce.
 
-The `ballerinax/netsuite` connector works with NetSuite through [SuiteTalk REST web services](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_1540391670.html). It supports:
+The Oracle NetSuite connector works with NetSuite through [SuiteTalk REST web services](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_1540391670.html). It supports:
 
 - Record operations on any standard or custom record type: get, list, create, update, upsert and delete.
 - Batch operations of up to 100 records, which NetSuite runs as asynchronous jobs.
@@ -207,11 +207,11 @@ Use `getRecordMetadata` to get the full schema of a record type in your account.
 
 ## Typed connectors
 
-For typed, named operations such as `createSalesOrder` and `getVendor`, use the connectors of the business areas, which are built on this one: `ballerinax/netsuite.sales`, `netsuite.crm`, `netsuite.purchasing`, `netsuite.inventory`, `netsuite.manufacturing`, `netsuite.finance`, `netsuite.billing`, `netsuite.hr`, `netsuite.projects` and `netsuite.company`.
+For typed, named operations such as `createSalesOrder` and `getVendor`, use the connectors of the business areas, which are built on this one: Oracle NetSuite Sales, CRM, Purchasing, Inventory, Manufacturing, Finance, Billing, HR, Projects and Company.
 
 ## Operations
 
-The `ballerinax/netsuite` package has these operations.
+The Oracle NetSuite connector has these operations.
 
 | Area | Operations |
 | --- | --- |
@@ -241,4 +241,4 @@ The `netsuite` connector provides practical examples that illustrate its usage i
 1. [Customer management](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/customer-management): upsert a customer by external ID, read it back as a record and query customers with SuiteQL.
 2. [Order to invoice](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/order-to-invoice): create a sales order, transform it into an invoice and update customers in a batch job.
 3. [Custom record operations](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/custom-record-operations): create, update, upsert, batch create and delete records of a custom record type, without touching standard records.
-4. [Sales order processing](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/sales-order-processing): use the typed operations of the `ballerinax/netsuite.sales` connector to create, fulfill and bill a sales order.
+4. [Sales order processing](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples/sales-order-processing): use the typed operations of the Oracle NetSuite Sales connector to create, fulfill and bill a sales order.

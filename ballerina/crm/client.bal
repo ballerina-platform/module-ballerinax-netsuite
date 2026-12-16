@@ -20,7 +20,7 @@
 import ballerinax/netsuite;
 
 # Client of the CRM records of Oracle NetSuite, with typed operations: campaigns, support cases, activities and messages.
-# Use the client of the `ballerinax/netsuite` package for custom records, batch operations, SuiteQL and RESTlets.
+# Use the client of the Oracle NetSuite connector for custom records, batch operations, SuiteQL and RESTlets.
 @display {label: "Oracle NetSuite CRM", iconPath: "icon.png"}
 public isolated client class Client {
     private final netsuite:Client genericClient;

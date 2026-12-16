@@ -5,11 +5,11 @@
     "ERP",
     "CRM"
   ],
-  "description": "The `ballerinax/netsuite.crm` connector provides typed operations for the CRM records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: campaigns, support cases, activities and messages.",
+  "description": "The Oracle NetSuite CRM connector provides typed operations for the CRM records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: campaigns, support cases, activities and messages.",
   "key-features": [
     "167 typed operations for 28 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
-    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector"
   ],
   "record-types": "`Campaign`, `CampaignAudience`, `CampaignCategory`, `CampaignChannel`, `CampaignFamily`, `CampaignOffer`, `CampaignResponse`, `CampaignSearchEngine`, `CampaignSubscription`, `CampaignTemplate`, `CampaignVertical`, `SalesCampaign`, `SupportCase`, `SupportCaseOrigin`, `SupportCasePriority`, `SupportCaseStatus`, `SupportCaseType`, `Issue`, `Topic`, `Transcript`, `CalendarEvent`, `PhoneCall`, `Task`, `Message`, `Goal`, `NoteType`, `EmailTemplate`, `EntityGroup`",
   "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.crm;",

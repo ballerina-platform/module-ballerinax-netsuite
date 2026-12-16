@@ -5,12 +5,12 @@
     "ERP",
     "HR"
   ],
-  "description": "The `ballerinax/netsuite.hr` connector provides typed operations for the HR records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: employees, payroll, time tracking, time off and expenses.",
+  "description": "The Oracle NetSuite HR connector provides typed operations for the HR records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: employees, payroll, time tracking, time off and expenses.",
   "key-features": [
     "65 typed operations for 11 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
     "Transform operations for the records that NetSuite can create from another record",
-    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector"
   ],
   "record-types": "`Employee`, `HcmJob`, `PayrollItem`, `Paycheck`, `PaycheckInsightStatement`, `PaycheckJournal`, `TimeBill`, `TimeSheet`, `TimeOffRequest`, `ExpenseReport`, `Expense`",
   "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.hr;",

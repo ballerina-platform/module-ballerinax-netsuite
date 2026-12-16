@@ -5,12 +5,12 @@
     "ERP",
     "Sales"
   ],
-  "description": "The `ballerinax/netsuite.sales` connector provides typed operations for the Sales records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: customers, contacts, opportunities, estimates, sales orders, fulfillments, invoices, payments, refunds and returns.",
+  "description": "The Oracle NetSuite Sales connector provides typed operations for the Sales records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: customers, contacts, opportunities, estimates, sales orders, fulfillments, invoices, payments, refunds and returns.",
   "key-features": [
     "230 typed operations for 34 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
     "Transform operations for the records that NetSuite can create from another record",
-    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector"
   ],
   "record-types": "`Customer`, `Contact`, `Opportunity`, `Estimate`, `SalesOrder`, `ItemFulfillment`, `FulfillmentRequest`, `Invoice`, `CashSale`, `CashRefund`, `CustomerPayment`, `CustomerDeposit`, `DepositApplication`, `CustomerRefund`, `CreditMemo`, `ReturnAuthorization`, `CustomerCategory`, `CustomerStatus`, `CustomerMessage`, `CustomerSubsidiaryRelationship`, `CustomerHealthOverview`, `CustomerHealthScore`, `ContactCategory`, `ContactRole`, `Partner`, `PartnerCategory`, `Competitor`, `LeadSource`, `SalesRole`, `WinLossReason`, `PromotionCode`, `CouponCode`, `SalesPriceRule`, `SalesPriceRuleEntry`",
   "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.sales;",

@@ -20,7 +20,7 @@
 import ballerinax/netsuite;
 
 # Client of the HR records of Oracle NetSuite, with typed operations: employees, payroll, time tracking, time off and expenses.
-# Use the client of the `ballerinax/netsuite` package for custom records, batch operations, SuiteQL and RESTlets.
+# Use the client of the Oracle NetSuite connector for custom records, batch operations, SuiteQL and RESTlets.
 @display {label: "Oracle NetSuite HR", iconPath: "icon.png"}
 public isolated client class Client {
     private final netsuite:Client genericClient;

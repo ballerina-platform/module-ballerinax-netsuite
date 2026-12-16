@@ -1,6 +1,6 @@
 # Sales order processing
 
-This example uses the typed operations of the `ballerinax/netsuite.sales` connector. It:
+This example uses the typed operations of the Oracle NetSuite Sales connector. It:
 
 1. Reads a customer as a typed `sales:Customer` record (`getCustomer`).
 2. Creates a sales order with one line (`createSalesOrder`) and reads it back (`getSalesOrder`).

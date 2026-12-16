@@ -5,12 +5,12 @@
     "ERP",
     "Inventory"
   ],
-  "description": "The `ballerinax/netsuite.inventory` connector provides typed operations for the Inventory records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: items, bins, stock adjustments, counts and transfers.",
+  "description": "The Oracle NetSuite Inventory connector provides typed operations for the Inventory records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: items, bins, stock adjustments, counts and transfers.",
   "key-features": [
     "289 typed operations for 48 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
     "Transform operations for the records that NetSuite can create from another record",
-    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector"
   ],
   "record-types": "`InventoryItem`, `LotNumberedInventoryItem`, `SerializedInventoryItem`, `AssemblyItem`, `LotNumberedAssemblyItem`, `SerializedAssemblyItem`, `KitItem`, `ItemGroup`, `NonInventoryPurchaseItem`, `NonInventoryResaleItem`, `NonInventorySaleItem`, `ServicePurchaseItem`, `ServiceResaleItem`, `ServiceSaleItem`, `OtherChargePurchaseItem`, `OtherChargeResaleItem`, `OtherChargeSaleItem`, `DescriptionItem`, `DiscountItem`, `MarkupItem`, `PaymentItem`, `SubtotalItem`, `DownloadItem`, `GiftCertificateItem`, `GiftCertificate`, `ItemCollection`, `ItemRevision`, `UnitsType`, `PriceLevel`, `PricingGroup`, `CostCategory`, `MerchandiseHierarchyLevel`, `MerchandiseHierarchyNode`, `MerchandiseHierarchyVersion`, `CommerceCategory`, `SiteCategory`, `ShipItem`, `Bin`, `BinTransfer`, `BinWorksheet`, `InventoryAdjustment`, `InventoryCostRevaluation`, `InventoryCount`, `InventoryNumber`, `InventoryStatus`, `InventoryTransfer`, `TransferOrder`, `IntercompanyTransferOrder`",
   "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.inventory;",
