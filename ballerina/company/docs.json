@@ -1,0 +1,18 @@
+{
+  "display-name": "Oracle NetSuite Company",
+  "keywords": [
+    "NetSuite",
+    "ERP",
+    "Company"
+  ],
+  "description": "The `ballerinax/netsuite.company` connector provides typed operations for the Company records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: subsidiaries, departments, classes, locations and websites.",
+  "key-features": [
+    "25 typed operations for 5 record types",
+    "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+  ],
+  "record-types": "`Subsidiary`, `Department`, `Classification`, `Location`, `WebSite`",
+  "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.company;",
+  "client-init": "final company:Client companyClient = check new ({",
+  "api-invocation": "    netsuite:RecordCollection page = check companyClient->listSubsidiaries('limit = 10);\n    foreach map<json> item in page.items {\n        company:Subsidiary subsidiary = check companyClient->getSubsidiary((check item.id).toString());\n    }"
+}

@@ -1,0 +1,19 @@
+{
+  "display-name": "Oracle NetSuite HR",
+  "keywords": [
+    "NetSuite",
+    "ERP",
+    "HR"
+  ],
+  "description": "The `ballerinax/netsuite.hr` connector provides typed operations for the HR records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: employees, payroll, time tracking, time off and expenses.",
+  "key-features": [
+    "65 typed operations for 11 record types",
+    "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
+    "Transform operations for the records that NetSuite can create from another record",
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+  ],
+  "record-types": "`Employee`, `HcmJob`, `PayrollItem`, `Paycheck`, `PaycheckInsightStatement`, `PaycheckJournal`, `TimeBill`, `TimeSheet`, `TimeOffRequest`, `ExpenseReport`, `Expense`",
+  "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.hr;",
+  "client-init": "final hr:Client hrClient = check new ({",
+  "api-invocation": "    netsuite:RecordCollection page = check hrClient->listEmployees('limit = 10);\n    foreach map<json> item in page.items {\n        hr:Employee employee = check hrClient->getEmployee((check item.id).toString());\n    }"
+}

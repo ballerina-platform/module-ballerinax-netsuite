@@ -1,0 +1,14 @@
+[package]
+distribution = "2201.13.0"
+org = "ballerinax"
+name = "@package.name@"
+version = "@toml.version@"
+license = ["Apache-2.0"]
+authors = ["Ballerina"]
+keywords = ["Business Management/ERP", "Area/ERP & Business Operations", "Type/Connector", "Name/@display.name@", "Vendor/Oracle", @keywords@]
+icon = "../icon.png"
+repository = "https://github.com/ballerina-platform/module-ballerinax-netsuite"
+
+[build-options]
+observabilityIncluded = true
+@dependencies@

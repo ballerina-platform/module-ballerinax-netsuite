@@ -1,0 +1,19 @@
+{
+  "display-name": "Oracle NetSuite Manufacturing",
+  "keywords": [
+    "NetSuite",
+    "ERP",
+    "Manufacturing"
+  ],
+  "description": "The `ballerinax/netsuite.manufacturing` connector provides typed operations for the Manufacturing records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: bills of materials, routings, work orders and assembly builds.",
+  "key-features": [
+    "77 typed operations for 12 record types",
+    "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
+    "Transform operations for the records that NetSuite can create from another record",
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+  ],
+  "record-types": "`Bom`, `BomRevision`, `ManufacturingCostTemplate`, `ManufacturingRouting`, `ManufacturingOperationTask`, `WorkOrder`, `WorkOrderIssue`, `WorkOrderCompletion`, `WorkOrderClose`, `AssemblyBuild`, `AssemblyUnbuild`, `ItemSupplyPlan`",
+  "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.manufacturing;",
+  "client-init": "final manufacturing:Client manufacturingClient = check new ({",
+  "api-invocation": "    netsuite:RecordCollection page = check manufacturingClient->listBoms('limit = 10);\n    foreach map<json> item in page.items {\n        manufacturing:Bom bom = check manufacturingClient->getBom((check item.id).toString());\n    }"
+}

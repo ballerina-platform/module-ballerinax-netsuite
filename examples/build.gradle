@@ -1,0 +1,62 @@
+/*
+ * Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com).
+ *
+ * WSO2 LLC. licenses this file to you under the Apache License,
+ * Version 2.0 (the "License"); you may not use this file except
+ * in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied. See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+import org.gradle.process.ExecOperations
+
+import javax.inject.Inject
+
+abstract class ExecHelper {
+    @Inject abstract ExecOperations getExecOperations()
+}
+
+def execHelper = project.objects.newInstance(ExecHelper)
+
+def graalvmFlag = project.hasProperty("balGraalVMTest") ? "--graalvm" : ""
+
+def runExamples = { String command ->
+    execHelper.execOperations.exec {
+        workingDir project.projectDir
+        // On Windows, the script needs a POSIX shell, such as Git Bash, on the PATH
+        commandLine 'sh', "-c", "chmod +x ./build.sh && ./build.sh ${command} ${graalvmFlag}"
+    }
+}
+
+// Runs the examples against a NetSuite account, so each example needs a Config.toml with the credentials of
+// an account. The task does nothing unless it is asked for with -PrunExamples, so that `./gradlew test`
+// needs no account: ./gradlew :netsuite-examples:test -PrunExamples
+task test {
+    onlyIf { project.hasProperty("runExamples") }
+    doLast {
+        runExamples("run")
+    }
+}
+
+// Compiles the examples against the packages of this repository.
+task build {
+    gradle.taskGraph.whenReady { graph ->
+        if (graph.hasTask(":netsuite-examples:test") && project.hasProperty("runExamples")) {
+            build.enabled = false
+        }
+    }
+    doLast {
+        runExamples("build")
+    }
+}
+
+test.dependsOn ":netsuite-ballerina:build"
+build.dependsOn ":netsuite-ballerina:build"

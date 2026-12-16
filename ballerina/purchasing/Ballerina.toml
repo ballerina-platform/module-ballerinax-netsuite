@@ -1,0 +1,18 @@
+[package]
+distribution = "2201.13.0"
+org = "ballerinax"
+name = "netsuite.purchasing"
+version = "1.0.0"
+license = ["Apache-2.0"]
+authors = ["Ballerina"]
+keywords = ["Business Management/ERP", "Area/ERP & Business Operations", "Type/Connector", "Name/Oracle NetSuite Purchasing", "Vendor/Oracle", "NetSuite", "ERP", "Purchasing"]
+icon = "../icon.png"
+repository = "https://github.com/ballerina-platform/module-ballerinax-netsuite"
+
+[build-options]
+observabilityIncluded = true
+
+[[dependency]]
+org = "ballerinax"
+name = "netsuite"
+version = "4.0.0"

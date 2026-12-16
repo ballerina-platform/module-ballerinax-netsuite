@@ -1,0 +1,19 @@
+{
+  "display-name": "Oracle NetSuite Projects",
+  "keywords": [
+    "NetSuite",
+    "ERP",
+    "Projects"
+  ],
+  "description": "The `ballerinax/netsuite.projects` connector provides typed operations for the Projects records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: projects, project tasks, resource allocations and construction contracts.",
+  "key-features": [
+    "52 typed operations for 8 record types",
+    "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
+    "Transform operations for the records that NetSuite can create from another record",
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+  ],
+  "record-types": "`Job`, `JobStatus`, `JobType`, `ProjectTask`, `ResourceAllocation`, `ResourceGroup`, `ConstructionContract`, `ConstructionEstimate`",
+  "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.projects;",
+  "client-init": "final projects:Client projectsClient = check new ({",
+  "api-invocation": "    netsuite:RecordCollection page = check projectsClient->listJobs('limit = 10);\n    foreach map<json> item in page.items {\n        projects:Job job = check projectsClient->getJob((check item.id).toString());\n    }"
+}

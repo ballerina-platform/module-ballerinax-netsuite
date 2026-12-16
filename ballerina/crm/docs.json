@@ -1,0 +1,18 @@
+{
+  "display-name": "Oracle NetSuite CRM",
+  "keywords": [
+    "NetSuite",
+    "ERP",
+    "CRM"
+  ],
+  "description": "The `ballerinax/netsuite.crm` connector provides typed operations for the CRM records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: campaigns, support cases, activities and messages.",
+  "key-features": [
+    "167 typed operations for 28 record types",
+    "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+  ],
+  "record-types": "`Campaign`, `CampaignAudience`, `CampaignCategory`, `CampaignChannel`, `CampaignFamily`, `CampaignOffer`, `CampaignResponse`, `CampaignSearchEngine`, `CampaignSubscription`, `CampaignTemplate`, `CampaignVertical`, `SalesCampaign`, `SupportCase`, `SupportCaseOrigin`, `SupportCasePriority`, `SupportCaseStatus`, `SupportCaseType`, `Issue`, `Topic`, `Transcript`, `CalendarEvent`, `PhoneCall`, `Task`, `Message`, `Goal`, `NoteType`, `EmailTemplate`, `EntityGroup`",
+  "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.crm;",
+  "client-init": "final crm:Client crmClient = check new ({",
+  "api-invocation": "    netsuite:RecordCollection page = check crmClient->listCampaigns('limit = 10);\n    foreach map<json> item in page.items {\n        crm:Campaign campaign = check crmClient->getCampaign((check item.id).toString());\n    }"
+}
