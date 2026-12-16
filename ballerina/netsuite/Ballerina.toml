@@ -5,7 +5,7 @@ name = "netsuite"
 version = "4.0.0"
 license = ["Apache-2.0"]
 authors = ["Ballerina"]
-keywords = ["Business Management/ERP", "Cost/Paid", "Area/ERP & Business Operations", "Type/Connector", "Name/Oracle NetSuite", "Vendor/Oracle", "NetSuite", "ERP", "SuiteTalk", "SuiteQL"]
+keywords = ["Business Management/ERP", "Area/ERP & Business Operations", "Type/Connector", "Name/Oracle NetSuite", "Vendor/Oracle", "NetSuite", "ERP", "SuiteTalk", "SuiteQL"]
 icon = "../icon.png"
 repository = "https://github.com/ballerina-platform/module-ballerinax-netsuite"
 

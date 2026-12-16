@@ -5,7 +5,7 @@ name = "netsuite.manufacturing"
 version = "1.0.0"
 license = ["Apache-2.0"]
 authors = ["Ballerina"]
-keywords = ["Business Management/ERP", "Cost/Paid", "Area/ERP & Business Operations", "Type/Connector", "Name/Oracle NetSuite Manufacturing", "Vendor/Oracle", "NetSuite", "ERP", "Manufacturing"]
+keywords = ["Business Management/ERP", "Area/ERP & Business Operations", "Type/Connector", "Name/Oracle NetSuite Manufacturing", "Vendor/Oracle", "NetSuite", "ERP", "Manufacturing"]
 icon = "../icon.png"
 repository = "https://github.com/ballerina-platform/module-ballerinax-netsuite"
 
