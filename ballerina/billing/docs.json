@@ -5,11 +5,11 @@
     "ERP",
     "Billing"
   ],
-  "description": "The `ballerinax/netsuite.billing` connector provides typed operations for the Billing records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: billing accounts, schedules, charges, subscriptions, price plans and usage.",
+  "description": "The Oracle NetSuite Billing connector provides typed operations for the Billing records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: billing accounts, schedules, charges, subscriptions, price plans and usage.",
   "key-features": [
     "72 typed operations for 12 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
-    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector"
   ],
   "record-types": "`BillingAccount`, `BillingSchedule`, `BillingRevenueEvent`, `Charge`, `Subscription`, `SubscriptionChangeOrder`, `SubscriptionLine`, `SubscriptionPlan`, `SubscriptionTerm`, `PriceBook`, `PricePlan`, `Usage`",
   "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.billing;",

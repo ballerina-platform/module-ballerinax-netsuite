@@ -5,12 +5,12 @@
     "ERP",
     "Projects"
   ],
-  "description": "The `ballerinax/netsuite.projects` connector provides typed operations for the Projects records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: projects, project tasks, resource allocations and construction contracts.",
+  "description": "The Oracle NetSuite Projects connector provides typed operations for the Projects records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: projects, project tasks, resource allocations and construction contracts.",
   "key-features": [
     "52 typed operations for 8 record types",
     "Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type",
     "Transform operations for the records that NetSuite can create from another record",
-    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector"
+    "OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector"
   ],
   "record-types": "`Job`, `JobStatus`, `JobType`, `ProjectTask`, `ResourceAllocation`, `ResourceGroup`, `ConstructionContract`, `ConstructionEstimate`",
   "import-statement": "import ballerinax/netsuite;\nimport ballerinax/netsuite.projects;",

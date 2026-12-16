@@ -1,22 +1,22 @@
 ## Overview
 
-The `ballerinax/netsuite.finance` connector provides typed operations for the Finance records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: accounts, journals, banking, budgets, currencies, taxes, payment instruments and revenue recognition.
+The Oracle NetSuite Finance connector provides typed operations for the Finance records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: accounts, journals, banking, budgets, currencies, taxes, payment instruments and revenue recognition.
 
 ### Key features
 
 - 284 typed operations for 52 record types
 - Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type
-- OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector
+- OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector
 
 The connector has operations for these record types:
 
 `Account`, `AccountingBook`, `AccountingPeriod`, `JournalEntry`, `AdvIntercompanyJournalEntry`, `IntercompanyJournalEntry`, `StatisticalJournalEntry`, `PeriodEndJournal`, `TaxAdjustmentJournalEntry`, `AnalyticalImpact`, `ImpactSubcategory`, `BankingStatement`, `BankingTransaction`, `BankRecSuggestion`, `TransactionMatch`, `BudgetCategory`, `BudgetExchangeRate`, `Budgetimport`, `ConsolidatedExchangeRate`, `Currency`, `CurrencyRate`, `Check`, `CreditCardCharge`, `CreditCardRefund`, `Deposit`, `ExpenseCategory`, `FairValueFormula`, `FairValuePrice`, `GLNumberingSequence`, `GlobalAccountMapping`, `ItemAccountMapping`, `Nexus`, `SalesTaxItem`, `TaxAcct`, `TaxGroup`, `TaxLiabilityPayment`, `TaxSchedule`, `TaxType`, `Term`, `PaymentMethod`, `PaymentAdjustment`, `PaymentCard`, `PaymentCardToken`, `PaymentTokenType`, `GeneralToken`, `AutomatedClearingHouse`, `DigitalWalletConfiguration`, `RevRecFieldMapping`, `RevRecSchedule`, `RevRecTemplate`, `OtherName`, `OtherNameCategory`
 
-Use the [`ballerinax/netsuite`](https://central.ballerina.io/ballerinax/netsuite/latest) connector for custom record types, batch operations, SuiteQL queries and RESTlets.
+Use the [Oracle NetSuite](https://central.ballerina.io/ballerinax/netsuite/latest) connector for custom record types, batch operations, SuiteQL queries and RESTlets.
 
 ## Setup guide
 
-The connector uses the NetSuite account, role and integration record of the `ballerinax/netsuite` connector. Follow its [setup guide](https://github.com/ballerina-platform/module-ballerinax-netsuite#setup-guide) to enable REST web services, create a role with the permissions for the records you use, and get the credentials for OAuth 2.0 or token-based authentication.
+The connector uses the NetSuite account, role and integration record of the Oracle NetSuite connector. Follow its [setup guide](https://github.com/ballerina-platform/module-ballerinax-netsuite#setup-guide) to enable REST web services, create a role with the permissions for the records you use, and get the credentials for OAuth 2.0 or token-based authentication.
 
 NetSuite offers a record type only when its feature is enabled in the account at **Setup** > **Company** > **Enable Features**, for example **Project Management** for projects and **Marketing Automation** for campaigns. It answers a request for a record type whose feature is off with an error.
 

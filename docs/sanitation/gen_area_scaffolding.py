@@ -31,14 +31,14 @@ for area, info in areas.items():
     docs = {
         'display-name': f'Oracle NetSuite {label}',
         'keywords': ['NetSuite', 'ERP', label],
-        'description': f'The `ballerinax/netsuite.{area}` connector provides typed operations for the {label} records of '
+        'description': f'The Oracle NetSuite {label} connector provides typed operations for the {label} records of '
                        f'[Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: {records}.',
         'key-features': [
             f'{info["operations"]} typed operations for {len(info["recordTypes"])} record types',
             'Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type',
             *(['Transform operations for the records that NetSuite can create from another record']
               if 'remote isolated function transform' in open(os.path.join(out, 'client.bal')).read() else []),
-            'OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector',
+            'OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector',
         ],
         'record-types': ', '.join(f'`{name}`' for name in info['recordTypes']),
         'import-statement': f'import ballerinax/netsuite;\nimport ballerinax/netsuite.{area};',

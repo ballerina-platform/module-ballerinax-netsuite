@@ -1,23 +1,23 @@
 ## Overview
 
-The `ballerinax/netsuite.purchasing` connector provides typed operations for the Purchasing records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: vendors, purchase orders, receipts, vendor bills, payments, credits and returns.
+The Oracle NetSuite Purchasing connector provides typed operations for the Purchasing records of [Oracle NetSuite](https://www.netsuite.com/) through SuiteTalk REST web services: vendors, purchase orders, receipts, vendor bills, payments, credits and returns.
 
 ### Key features
 
 - 110 typed operations for 16 record types
 - Get, list, create, update, upsert and delete operations, as NetSuite offers them for each record type
 - Transform operations for the records that NetSuite can create from another record
-- OAuth 2.0 client credentials and token-based authentication, with the configuration of the `ballerinax/netsuite` connector
+- OAuth 2.0 client credentials and token-based authentication, with the configuration of the Oracle NetSuite connector
 
 The connector has operations for these record types:
 
 `Vendor`, `VendorCategory`, `VendorSubsidiaryRelationship`, `PurchaseRequisition`, `PurchaseContract`, `BlanketPurchaseOrder`, `PurchaseOrder`, `InboundShipment`, `ItemReceipt`, `VendorBill`, `VendorPayment`, `VendorPrepayment`, `VendorPrepaymentApplication`, `VendorCredit`, `VendorReturnAuthorization`, `PaymentRun`
 
-Use the [`ballerinax/netsuite`](https://central.ballerina.io/ballerinax/netsuite/latest) connector for custom record types, batch operations, SuiteQL queries and RESTlets.
+Use the [Oracle NetSuite](https://central.ballerina.io/ballerinax/netsuite/latest) connector for custom record types, batch operations, SuiteQL queries and RESTlets.
 
 ## Setup guide
 
-The connector uses the NetSuite account, role and integration record of the `ballerinax/netsuite` connector. Follow its [setup guide](https://github.com/ballerina-platform/module-ballerinax-netsuite#setup-guide) to enable REST web services, create a role with the permissions for the records you use, and get the credentials for OAuth 2.0 or token-based authentication.
+The connector uses the NetSuite account, role and integration record of the Oracle NetSuite connector. Follow its [setup guide](https://github.com/ballerina-platform/module-ballerinax-netsuite#setup-guide) to enable REST web services, create a role with the permissions for the records you use, and get the credentials for OAuth 2.0 or token-based authentication.
 
 NetSuite offers a record type only when its feature is enabled in the account at **Setup** > **Company** > **Enable Features**, for example **Project Management** for projects and **Marketing Automation** for campaigns. It answers a request for a record type whose feature is off with an error.
 

@@ -20,7 +20,7 @@
 import ballerinax/netsuite;
 
 # Client of the Purchasing records of Oracle NetSuite, with typed operations: vendors, purchase orders, receipts, vendor bills, payments, credits and returns.
-# Use the client of the `ballerinax/netsuite` package for custom records, batch operations, SuiteQL and RESTlets.
+# Use the client of the Oracle NetSuite connector for custom records, batch operations, SuiteQL and RESTlets.
 @display {label: "Oracle NetSuite Purchasing", iconPath: "icon.png"}
 public isolated client class Client {
     private final netsuite:Client genericClient;
