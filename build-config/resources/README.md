@@ -73,6 +73,15 @@ The records are open, so you set and read a custom field as a rest field, for ex
 
 The `get` operations return enumeration fields as objects with an `id` and a `refName`.
 
+## Versioning
+
+The Oracle NetSuite connectors share a major version. Version 4 is the first version on NetSuite REST web services.
+
+- All the connectors move to a new major version together, when a release has breaking changes.
+- Minor and patch versions are released for each connector on its own, so the connectors can be at different 4.x versions, for example the Oracle NetSuite connector at 4.1.0 and the Oracle NetSuite Sales connector at 4.0.2.
+- A business area connector works with every 4.x version of the Oracle NetSuite connector at or above the one it was built on.
+- Use connectors with the same major version together.
+
 ## Examples
 
 The [examples](https://github.com/ballerina-platform/module-ballerinax-netsuite/tree/master/examples) of the NetSuite connectors show their use in various scenarios.
