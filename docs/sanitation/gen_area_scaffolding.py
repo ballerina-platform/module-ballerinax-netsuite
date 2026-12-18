@@ -64,7 +64,7 @@ for area, info in areas.items():
     gradle = gradle.replace('requireBranch = "release-netsuite-${moduleVersion}"', f'requireBranch = "release-{area}-${{moduleVersion}}"')
     assert gradle.count('netsuiteBaseVersion') == 1 and 'netsuiteVersion' not in gradle and f'"netsuite.{area}"' in gradle
     open(os.path.join(out, 'build.gradle'), 'w').write(license_header + gradle)
-    toml = toml_template.replace('@package.name@', f'netsuite.{area}').replace('@toml.version@', '1.0.0')
+    toml = toml_template.replace('@package.name@', f'netsuite.{area}').replace('@toml.version@', '4.0.0')
     toml = toml.replace('@display.name@', docs['display-name']).replace('@keywords@', keywords)
     toml = toml.replace('@dependencies@', '\n[[dependency]]\norg = "ballerinax"\nname = "netsuite"\nversion = "%s"\n' % base_version)
     open(os.path.join(out, 'Ballerina.toml'), 'w').write(toml)
@@ -91,9 +91,9 @@ s = re.sub(r"(project\(':netsuite-ballerina:netsuite'\)\.projectDir = file\(\"ba
 open(p, 'w').write(s)
 # gradle.properties
 p = os.path.join(root, 'gradle.properties'); s = open(p).read()
-# A package that is already there keeps its version. A new package starts at 1.0.0
+# A package that is already there keeps its version. A new package starts at 4.0.0
 missing = [a for a in names if not re.search(rf"(?m)^{a}Version=", s)]
-s = re.sub(r"(?m)^(netsuiteBaseVersion=[^\n]*\n)", lambda m: m.group(1) + ''.join(f"{a}Version=1.0.0-SNAPSHOT\n" for a in missing), s, count=1)
+s = re.sub(r"(?m)^(netsuiteBaseVersion=[^\n]*\n)", lambda m: m.group(1) + ''.join(f"{a}Version=4.0.0-SNAPSHOT\n" for a in missing), s, count=1)
 open(p, 'w').write(s)
 # ballerina/build.gradle
 p = os.path.join(root, 'ballerina', 'build.gradle'); s = open(p).read()

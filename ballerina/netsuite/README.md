@@ -209,6 +209,19 @@ Use `getRecordMetadata` to get the full schema of a record type in your account.
 
 For typed, named operations such as `createSalesOrder` and `getVendor`, use the connectors of the business areas, which are built on this one: Oracle NetSuite Sales, CRM, Purchasing, Inventory, Manufacturing, Finance, Billing, HR, Projects and Company.
 
+## Versioning
+
+Versions 3.x and earlier of the Oracle NetSuite connector use NetSuite SOAP web services (SuiteTalk SOAP). Version 4 moves to NetSuite REST web services (SuiteTalk REST) and is not backward compatible with 3.x. Oracle is removing SOAP web services from NetSuite: the 2020.2 SOAP endpoint that version 3.x uses is disabled with release 2027.2, and all SOAP endpoints with release 2028.2. Use version 4 for new integrations, and move integrations on 3.x to version 4 before your account gets release 2027.2.
+
+The business area connectors, such as the Oracle NetSuite Sales connector, are new with the REST version. They start at 4.0.0, so that their major version matches the Oracle NetSuite connector they are built on.
+
+From version 4, the Oracle NetSuite connectors share a major version:
+
+- All the connectors move to a new major version together, when a release has breaking changes.
+- Minor and patch versions are released for each connector on its own, so the connectors can be at different 4.x versions, for example the Oracle NetSuite connector at 4.1.0 and the Oracle NetSuite Sales connector at 4.0.2.
+- A business area connector works with every 4.x version of the Oracle NetSuite connector at or above the one it was built on.
+- Use connectors with the same major version together.
+
 ## Operations
 
 The Oracle NetSuite connector has these operations.
