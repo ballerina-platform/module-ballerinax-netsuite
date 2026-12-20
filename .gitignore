@@ -59,3 +59,7 @@ Config.toml
 
 # Python
 __pycache__/
+
+# Ignore files generated when the examples are built
+examples/**/Dependencies.toml
+examples/**/Config.toml
